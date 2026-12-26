@@ -18,7 +18,7 @@ GitHub Pages: https://jisun0914-dotcom.github.io/agibam/
 | `autoplay` | `1` | 열자마자 동화부터 자동 재생 (브라우저 정책상 사용자 제스처가 없으면 재생 버튼을 눌러야 할 수 있음) |
 | `mode` | `once` / `repeat` | `once`: 동화 → 자장가 → 끝 멘트 후 정지 · `repeat`: 동화 후 자장가 계속 반복 |
 
-예: `https://jisun0914-dotcom.github.io/agibam/?autoplay=1&mode=repeat&v=20261226-3`
+예: `https://jisun0914-dotcom.github.io/agibam/?autoplay=1&mode=repeat&v=20261226-4`
 
 ## 저장 키 (localStorage)
 - `agibam.name` — 아이 이름
