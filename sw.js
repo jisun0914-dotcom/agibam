@@ -1,4 +1,4 @@
-const VERSION = '20261226-7';
+const VERSION = '20261227-8';
 const CACHE = 'agibam-' + VERSION;
 
 const CORE = [
@@ -18,6 +18,9 @@ const CORE = [
   './images/story-03-whale.webp',
   './images/story-04-squirrel.webp',
   './images/story-05-train.webp',
+  './images/story-06-otter.webp',
+  './images/story-07-fox.webp',
+  './images/story-08-bear.webp',
   './audio/outro-default.mp3',
   './audio/outro-yudam.mp3',
   './audio/outro-dami.mp3',

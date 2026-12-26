@@ -5,8 +5,8 @@ GitHub Pages: https://jisun0914-dotcom.github.io/agibam/
 
 ## 구성
 - `index.html` · `styles.css` · `app.js` — 화면과 재생 로직
-- `audio/` — 동화 5편 · 자장가 5곡 · 끝 멘트(기본 + 이름 맞춤 `outro-yudam.mp3` · `outro-dami.mp3`) mp3
-- `images/` — 동화 5편 펠트 삽화 (800×800 WebP)
+- `audio/` — 동화 8편 · 자장가 5곡 · 끝 멘트(기본 + 이름 맞춤 `outro-yudam.mp3` · `outro-dami.mp3`) mp3
+- `images/` — 동화 8편 펠트 삽화 (800×800 WebP)
 - `catalog.json` — 음원·삽화 목록(제목·파일명·길이·이미지)
 - `manifest.json` · `sw.js` — PWA
 - `icons/` — 192 / 512 / apple-touch-icon / favicon
@@ -18,7 +18,7 @@ GitHub Pages: https://jisun0914-dotcom.github.io/agibam/
 | `autoplay` | `1` | 열자마자 동화부터 자동 재생 (브라우저 정책상 사용자 제스처가 없으면 재생 버튼을 눌러야 할 수 있음) |
 | `mode` | `once` / `repeat` | `once`: 동화 → 자장가 → 끝 멘트 후 정지 · `repeat`: 동화 후 자장가 계속 반복 |
 
-예: `https://jisun0914-dotcom.github.io/agibam/?autoplay=1&mode=repeat&v=20261226-7`
+예: `https://jisun0914-dotcom.github.io/agibam/?autoplay=1&mode=repeat&v=20261227-8`
 
 ## 저장 키 (localStorage)
 - `agibam.name` — 아이 이름
