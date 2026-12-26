@@ -6,7 +6,7 @@ const CORE = [
   './index.html',
   './styles.css?v=' + VERSION,
   './app.js?v=' + VERSION,
-  './catalog.json',
+  './catalog.json?v=' + VERSION,
   './manifest.json',
   './icons/icon-192.png',
   './icons/icon-512.png',

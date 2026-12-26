@@ -885,7 +885,7 @@
   async function init() {
     bind();
     try {
-      const res = await fetch('catalog.json', { cache: 'no-cache' });
+      const res = await fetch('catalog.json?v=' + V, { cache: 'no-cache' });
       if (!res.ok) throw new Error('catalog ' + res.status);
       catalog = await res.json();
     } catch (e) {
