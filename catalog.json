@@ -1,0 +1,86 @@
+{
+  "app": "아기밤",
+  "generatedAt": "2026-12-26",
+  "voice": "ko-kr-storyteller-9",
+  "stories": [
+    {
+      "id": "story-01-cloud",
+      "title": "달님 이불을 덮은 아기 구름",
+      "file": "story-01-cloud.mp3",
+      "seconds": 134.07,
+      "description": "몽글몽글 아기 구름이 하늘에서 둥실둥실 놀다가 달님에게 별빛 이불을 덮고 잠드는 이야기"
+    },
+    {
+      "id": "story-02-bunny",
+      "title": "포근한 이불 속 아기 토끼",
+      "file": "story-02-bunny.mp3",
+      "seconds": 141.85,
+      "description": "아기 토끼가 달빛 정원을 산책하고 돌아와 이끼 이불 속에서 잠드는 이야기"
+    },
+    {
+      "id": "story-03-whale",
+      "title": "별빛 바다의 아기 고래",
+      "file": "story-03-whale.mp3",
+      "seconds": 138.55,
+      "description": "아기 고래가 별빛 가득한 밤바다를 헤엄치며 잔잔한 파도 소리에 잠드는 이야기"
+    },
+    {
+      "id": "story-04-squirrel",
+      "title": "도토리 베개를 벤 아기 다람쥐",
+      "file": "story-04-squirrel.mp3",
+      "seconds": 131.95,
+      "description": "아기 다람쥐가 따뜻한 나무 구멍 집에서 도토리 베개를 베고 잠드는 이야기"
+    },
+    {
+      "id": "story-05-train",
+      "title": "꿈나라로 가는 졸졸 기차",
+      "file": "story-05-train.mp3",
+      "seconds": 128.31,
+      "description": "졸졸 기차를 타고 느리게 칙칙폭폭 달려 별빛 역에 도착해 잠드는 이야기"
+    }
+  ],
+  "lullabies": [
+    {
+      "id": "lullaby-01-musicbox",
+      "title": "오르골 자장가",
+      "file": "lullaby-01-musicbox.mp3",
+      "seconds": 115.51,
+      "description": "잔잔하고 투명한 오르골(뮤직박스) 단독 연주곡, 가사 없음, 55 BPM"
+    },
+    {
+      "id": "lullaby-02-piano",
+      "title": "펠트 피아노 자장가",
+      "file": "lullaby-02-piano.mp3",
+      "seconds": 119.93,
+      "description": "따뜻하고 먹먹한 펠트 피아노 연주곡, 가사 없음, 55 BPM"
+    },
+    {
+      "id": "lullaby-03-harp",
+      "title": "하프 자장가",
+      "file": "lullaby-03-harp.mp3",
+      "seconds": 117.5,
+      "description": "부드럽고 몽글몽글한 하프와 따뜻한 패드 연주곡, 가사 없음, 58 BPM"
+    },
+    {
+      "id": "lullaby-04-guitar",
+      "title": "기타 자장가",
+      "file": "lullaby-04-guitar.mp3",
+      "seconds": 117.79,
+      "description": "조용한 핑거스타일 나일론 어쿠스틱 기타 연주곡, 가사 없음, 60 BPM"
+    },
+    {
+      "id": "lullaby-05-rain-piano",
+      "title": "빗소리 피아노 자장가",
+      "file": "lullaby-05-rain-piano.mp3",
+      "seconds": 118.85,
+      "description": "아주 잔잔한 밤빗소리가 깔린 부드러운 피아노 연주곡, 가사 없음, 55 BPM"
+    }
+  ],
+  "outro": {
+    "id": "outro-default",
+    "title": "끝 멘트",
+    "file": "outro-default.mp3",
+    "seconds": 4.17,
+    "description": "이제 꿈나라로 떠날 시간이에요. 잘 자요~"
+  }
+}

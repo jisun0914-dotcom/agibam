@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>아기밤</title>
+<meta name="description" content="동화와 자장가로 잠드는 밤">
+<meta name="theme-color" content="#261E3B">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="아기밤">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icons/favicon-64.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta property="og:title" content="아기밤">
+<meta property="og:description" content="동화와 자장가로 잠드는 밤">
+<meta property="og:image" content="https://jisun0914-dotcom.github.io/agibam/og-image.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="styles.css?v=20261226-1">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M9.3 6.6v10.8a.8.8 0 0 0 1.22.68l8.7-5.4a.8.8 0 0 0 0-1.36l-8.7-5.4A.8.8 0 0 0 9.3 6.6Z" fill="currentColor"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="7" y="5.5" width="3.6" height="13" rx="1.3" fill="currentColor"/><rect x="13.4" y="5.5" width="3.6" height="13" rx="1.3" fill="currentColor"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="M6.6 6v12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M17.6 7.2v9.6a.78.78 0 0 1-1.2.65l-7.7-4.8a.78.78 0 0 1 0-1.3l7.7-4.8a.78.78 0 0 1 1.2.65Z" fill="currentColor"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M17.4 6v12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M6.4 7.2v9.6a.78.78 0 0 0 1.2.65l7.7-4.8a.78.78 0 0 0 0-1.3l-7.7-4.8a.78.78 0 0 0-1.2.65Z" fill="currentColor"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.7l2.52 5.3 5.78.75-4.25 4.02 1.08 5.75L12 16.8l-5.13 2.72 1.08-5.75L3.7 9.75l5.78-.75L12 3.7Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-star-fill" viewBox="0 0 24 24"><path d="M12 3.7l2.52 5.3 5.78.75-4.25 4.02 1.08 5.75L12 16.8l-5.13 2.72 1.08-5.75L3.7 9.75l5.78-.75L12 3.7Z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.2h3.1c1.6 0 3 .8 3.8 2.2l2.4 4.1c.8 1.4 2.2 2.2 3.8 2.2h3.4"/><path d="M3.5 16.9h3.1c1.6 0 3-.8 3.8-2.2l.6-1"/><path d="M12.9 9.4l.7-1.2c.8-1.4 2.2-2.2 3.8-2.2h2.4"/><path d="M17.6 3.2L20.2 5.5l-2.6 2.3"/><path d="M17.6 13.1l2.6 2.3-2.6 2.3"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.6 14.1A8.3 8.3 0 0 1 9.9 4.4a.6.6 0 0 0-.8-.7 8.9 8.9 0 1 0 11.3 11.2.6.6 0 0 0-.8-.8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17.5V6.4l9.5-1.9v10.9"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="16" cy="15.4" r="2.5"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.8 7h14.4"/><path d="M9.6 7V5.6A1.6 1.6 0 0 1 11.2 4h1.6a1.6 1.6 0 0 1 1.6 1.6V7"/><path d="M6.8 7l.7 11a1.9 1.9 0 0 0 1.9 1.8h5.2a1.9 1.9 0 0 0 1.9-1.8l.7-11"/><path d="M10.2 10.8v5.2M13.8 10.8v5.2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.6l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 19.5l.9-3.8L15.8 5.3a1.5 1.5 0 0 1 2.1 0l.8.8a1.5 1.5 0 0 1 0 2.1L8.3 18.6l-3.8.9Z"/><path d="M14.3 6.8l2.9 2.9"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+  </defs>
+</svg>
+
+<div id="app">
+  <!-- 첫 접속: 아이 이름 -->
+  <section id="onboard" class="screen onboard" hidden>
+    <div class="onboard-inner">
+      <img class="onboard-moon" src="icons/icon-512.png" alt="" draggable="false">
+      <h1>아이 이름이 뭐예요?</h1>
+      <form id="name-form" class="name-form" autocomplete="off" novalidate>
+        <input id="name-input" type="text" placeholder="예: 유담" maxlength="12" enterkeyhint="done" aria-label="아이 이름">
+        <button type="submit" class="btn-primary">시작하기</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- 메인 -->
+  <section id="main" class="screen main" hidden>
+    <header class="topbar">
+      <button id="name-btn" class="title-btn" type="button" aria-label="아이 이름 바꾸기">
+        <span id="app-title">아기밤</span>
+        <svg class="title-edit"><use href="#i-pencil"/></svg>
+      </button>
+    </header>
+
+    <main class="content">
+      <div id="view-today" class="view view-today">
+        <div class="combo-card">
+          <div class="card-head">
+            <span id="stage-label" class="stage-label">동화</span>
+            <button id="star-btn" class="star-btn" type="button" aria-label="별표 저장" aria-pressed="false">
+              <svg><use id="star-icon" href="#i-star"/></svg>
+            </button>
+          </div>
+
+          <button id="story-title-btn" class="combo-title" type="button">
+            <span id="story-title"></span>
+          </button>
+          <button id="lullaby-title-btn" class="combo-sub" type="button">
+            <svg><use href="#i-note"/></svg>
+            <span id="lullaby-title"></span>
+          </button>
+
+          <div class="player">
+            <div class="progress"><div id="progress-fill" class="progress-fill"></div></div>
+            <div class="times">
+              <span id="time-cur">0:00</span>
+              <span id="time-remain">-0:00</span>
+            </div>
+          </div>
+
+          <div class="controls">
+            <button id="prev-btn" class="ctrl" type="button" aria-label="이전">
+              <svg><use href="#i-prev"/></svg>
+            </button>
+            <button id="play-btn" class="ctrl play" type="button" aria-label="재생">
+              <svg><use id="play-icon" href="#i-play"/></svg>
+            </button>
+            <button id="next-btn" class="ctrl" type="button" aria-label="다음">
+              <svg><use href="#i-next"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="row">
+          <div id="mode-seg" class="seg" role="tablist" aria-label="재생 방식">
+            <button type="button" data-mode="once" role="tab" aria-selected="true">1회</button>
+            <button type="button" data-mode="repeat" role="tab" aria-selected="false">반복</button>
+          </div>
+          <button id="shuffle-btn" class="ghost-btn" type="button">
+            <svg><use href="#i-shuffle"/></svg>
+            <span>다른 조합</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="view-library" class="view view-library" hidden>
+        <ul id="fav-list" class="fav-list"></ul>
+        <div id="fav-empty" class="fav-empty" hidden>
+          <svg><use href="#i-star"/></svg>
+          <p>아직 저장한 조합이 없어요</p>
+        </div>
+      </div>
+    </main>
+
+    <nav class="tabbar" aria-label="탭">
+      <button type="button" class="tab on" data-tab="today">
+        <svg><use href="#i-moon"/></svg>
+        <span>오늘</span>
+      </button>
+      <button type="button" class="tab" data-tab="library">
+        <svg><use href="#i-star"/></svg>
+        <span>보관함</span>
+      </button>
+    </nav>
+  </section>
+
+  <!-- 로딩 실패 -->
+  <section id="fatal" class="screen onboard" hidden>
+    <div class="onboard-inner">
+      <p class="fatal-text">음원 정보를 불러오지 못했어요.<br>잠시 뒤 다시 열어 주세요.</p>
+    </div>
+  </section>
+</div>
+
+<!-- 동화 / 자장가 고르기 시트 -->
+<div id="sheet" class="sheet-wrap" hidden>
+  <div class="sheet-backdrop" data-close></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <h2 id="sheet-title" class="sheet-title">동화 고르기</h2>
+    <ul id="sheet-list" class="sheet-list"></ul>
+  </div>
+</div>
+
+<!-- 이름 바꾸기 시트 -->
+<div id="name-sheet" class="sheet-wrap" hidden>
+  <div class="sheet-backdrop" data-close></div>
+  <div class="sheet sheet-name" role="dialog" aria-modal="true" aria-labelledby="name-sheet-title">
+    <h2 id="name-sheet-title" class="sheet-title">아이 이름</h2>
+    <form id="name-edit-form" class="name-form sheet-form" autocomplete="off" novalidate>
+      <input id="name-edit-input" type="text" placeholder="예: 유담" maxlength="12" enterkeyhint="done" aria-label="아이 이름">
+      <button type="submit" class="btn-primary">저장</button>
+    </form>
+  </div>
+</div>
+
+<audio id="player" preload="auto" playsinline></audio>
+
+<script src="app.js?v=20261226-1"></script>
+</body>
+</html>
