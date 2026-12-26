@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>아기밤</title>
 <meta name="description" content="동화와 자장가로 잠드는 밤">
-<meta name="theme-color" content="#261E3B">
+<meta name="theme-color" content="#2D1F52">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="아기밤">
@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="styles.css?v=20261226-4">
+<link rel="stylesheet" href="styles.css?v=20261226-5">
 </head>
 <body>
 
@@ -43,6 +43,38 @@
 </svg>
 
 <div id="app">
+  <!-- 반짝이는 밤하늘 별빛 레이어 -->
+  <div class="sky" aria-hidden="true">
+    <i class="star" style="--x:5%;--y:4%;--s:2px;--d:0s;--dur:4s"></i>
+    <i class="star lav" style="--x:18%;--y:10%;--s:2px;--d:1.2s;--dur:5.2s"></i>
+    <i class="star" style="--x:33%;--y:4%;--s:2px;--d:2.4s;--dur:3.6s"></i>
+    <i class="star lav" style="--x:47%;--y:8%;--s:2px;--d:.8s;--dur:4.8s"></i>
+    <i class="star" style="--x:62%;--y:5%;--s:2px;--d:3.1s;--dur:5.6s"></i>
+    <i class="star lav" style="--x:78%;--y:11%;--s:2px;--d:1.9s;--dur:4.4s"></i>
+    <i class="star" style="--x:93%;--y:6%;--s:2px;--d:.4s;--dur:3.8s"></i>
+    <i class="star lav" style="--x:96%;--y:20%;--s:2px;--d:2.8s;--dur:5s"></i>
+    <i class="star" style="--x:11%;--y:22%;--s:2px;--d:3.6s;--dur:4.6s"></i>
+    <i class="star lav" style="--x:28%;--y:19%;--s:2px;--d:.3s;--dur:5.8s"></i>
+    <i class="star" style="--x:70%;--y:24%;--s:2px;--d:2.1s;--dur:4.1s"></i>
+    <i class="star lav" style="--x:86%;--y:33%;--s:2px;--d:1.4s;--dur:5.4s"></i>
+    <i class="star" style="--x:4%;--y:37%;--s:2px;--d:2.9s;--dur:3.9s"></i>
+    <i class="star" style="--x:95%;--y:48%;--s:2px;--d:1s;--dur:4.9s"></i>
+    <i class="star lav" style="--x:7%;--y:56%;--s:2px;--d:2.2s;--dur:5.1s"></i>
+    <i class="star lav" style="--x:91%;--y:64%;--s:2px;--d:3.3s;--dur:4.3s"></i>
+    <i class="star" style="--x:14%;--y:72%;--s:2px;--d:.6s;--dur:5.5s"></i>
+    <i class="star" style="--x:86%;--y:80%;--s:2px;--d:2.6s;--dur:3.7s"></i>
+    <i class="star lav" style="--x:22%;--y:88%;--s:2px;--d:1.7s;--dur:4.7s"></i>
+    <i class="star" style="--x:74%;--y:91%;--s:2px;--d:3.8s;--dur:5.3s"></i>
+    <i class="star lav" style="--x:42%;--y:94%;--s:2px;--d:.9s;--dur:6s"></i>
+    <i class="star" style="--x:58%;--y:84%;--s:2px;--d:2s;--dur:4.5s"></i>
+    <i class="spark" style="--x:26%;--y:8%;--s:12px;--d:.4s;--dur:5.2s"></i>
+    <i class="spark lav" style="--x:66%;--y:15%;--s:9px;--d:1.8s;--dur:4.6s"></i>
+    <i class="spark" style="--x:89%;--y:27%;--s:11px;--d:3s;--dur:5.8s"></i>
+    <i class="spark lav" style="--x:9%;--y:31%;--s:8px;--d:1.1s;--dur:4.9s"></i>
+    <i class="spark" style="--x:82%;--y:71%;--s:10px;--d:2.5s;--dur:5.4s"></i>
+    <i class="spark" style="--x:16%;--y:64%;--s:8px;--d:.7s;--dur:6s"></i>
+  </div>
+
   <!-- 첫 접속: 아이 이름 -->
   <section id="onboard" class="screen onboard" hidden>
     <div class="onboard-inner">
@@ -172,6 +204,6 @@
 
 <audio id="player" preload="auto" playsinline></audio>
 
-<script src="app.js?v=20261226-4"></script>
+<script src="app.js?v=20261226-5"></script>
 </body>
 </html>
