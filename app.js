@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const V = '20261226-2';
+  const V = '20261226-3';
   const GAP_MS = 1500;       // 동화 → 자장가 → 끝 멘트 사이 1.5초 쉼
   const LULLABY_VOL = 0.45;  // 자장가가 동화보다 약 7dB 크므로 낮춰 재생
   const FADE_MS = 1500;      // 자장가 페이드인

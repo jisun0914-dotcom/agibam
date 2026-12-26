@@ -1,6 +1,6 @@
 {
   "app": "아기밤",
-  "version": "20261226-2",
+  "version": "20261226-3",
   "generatedAt": "2026-12-26",
   "voice": "ko-kr-storyteller-9",
   "stories": [
@@ -97,6 +97,13 @@
       "file": "outro-yudam.mp3",
       "seconds": 4.27,
       "description": "유담아, 이제 꿈나라로 떠날 시간이에요. 잘 자요~"
+    },
+    {
+      "id": "outro-dami",
+      "names": ["다미", "다미야", "유다미"],
+      "file": "outro-dami.mp3",
+      "seconds": 4.79,
+      "description": "다미야, 이제 꿈나라로 떠날 시간이에요. 잘 자요~"
     }
   ]
 }

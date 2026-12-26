@@ -1,4 +1,4 @@
-const VERSION = '20261226-2';
+const VERSION = '20261226-3';
 const CACHE = 'agibam-' + VERSION;
 
 const CORE = [
@@ -20,6 +20,7 @@ const CORE = [
   './images/story-05-train.webp',
   './audio/outro-default.mp3',
   './audio/outro-yudam.mp3',
+  './audio/outro-dami.mp3',
 ];
 
 self.addEventListener('install', (event) => {
