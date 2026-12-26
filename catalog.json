@@ -88,5 +88,15 @@
     "file": "outro-default.mp3",
     "seconds": 4.17,
     "description": "이제 꿈나라로 떠날 시간이에요. 잘 자요~"
-  }
+  },
+  "outroPersonal": [
+    {
+      "id": "outro-yudam",
+      "names": ["유담", "유담이"],
+      "title": "끝 멘트",
+      "file": "outro-yudam.mp3",
+      "seconds": 4.27,
+      "description": "유담아, 이제 꿈나라로 떠날 시간이에요. 잘 자요~"
+    }
+  ]
 }

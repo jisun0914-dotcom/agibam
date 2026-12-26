@@ -5,7 +5,7 @@ GitHub Pages: https://jisun0914-dotcom.github.io/agibam/
 
 ## 구성
 - `index.html` · `styles.css` · `app.js` — 화면과 재생 로직
-- `audio/` — 동화 5편 · 자장가 5곡 · 끝 멘트 mp3
+- `audio/` — 동화 5편 · 자장가 5곡 · 끝 멘트(기본 + 이름 맞춤 `outro-yudam.mp3`) mp3
 - `images/` — 동화 5편 펠트 삽화 (800×800 WebP)
 - `catalog.json` — 음원·삽화 목록(제목·파일명·길이·이미지)
 - `manifest.json` · `sw.js` — PWA

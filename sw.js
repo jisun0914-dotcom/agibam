@@ -18,6 +18,8 @@ const CORE = [
   './images/story-03-whale.webp',
   './images/story-04-squirrel.webp',
   './images/story-05-train.webp',
+  './audio/outro-default.mp3',
+  './audio/outro-yudam.mp3',
 ];
 
 self.addEventListener('install', (event) => {

@@ -122,6 +122,24 @@
   function itemFor(phase) {
     if (phase === 'story') return catalog.stories[state.story];
     if (phase === 'lullaby') return catalog.lullabies[state.lullaby];
+    return outroFor(state.name);
+  }
+
+  function normalizeName(s) {
+    return String(s || '').replace(/\s+/g, '').trim();
+  }
+
+  // 이름 맞춤 끝 멘트 — 추후 임의 이름 TTS 연동 시 이 함수만 확장하면 된다
+  function outroFor(name) {
+    const list = (catalog && catalog.outroPersonal) || [];
+    const key = normalizeName(name);
+    if (key) {
+      const hit = list.find((o) => {
+        const names = Array.isArray(o.names) ? o.names : [o.name];
+        return names.some((n) => normalizeName(n) === key);
+      });
+      if (hit) return hit;
+    }
     return catalog.outro;
   }
 
