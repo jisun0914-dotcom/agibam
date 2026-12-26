@@ -1,4 +1,4 @@
-const VERSION = '20261226-1';
+const VERSION = '20261226-2';
 const CACHE = 'agibam-' + VERSION;
 
 const CORE = [
@@ -13,6 +13,11 @@ const CORE = [
   './icons/apple-touch-icon.png',
   './icons/favicon-64.png',
   './og-image.png',
+  './images/story-01-cloud.webp',
+  './images/story-02-bunny.webp',
+  './images/story-03-whale.webp',
+  './images/story-04-squirrel.webp',
+  './images/story-05-train.webp',
 ];
 
 self.addEventListener('install', (event) => {

@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const V = '20261226-1';
+  const V = '20261226-2';
   const GAP_MS = 1500;       // 동화 → 자장가 → 끝 멘트 사이 1.5초 쉼
   const LULLABY_VOL = 0.45;  // 자장가가 동화보다 약 7dB 크므로 낮춰 재생
   const FADE_MS = 1500;      // 자장가 페이드인
@@ -45,6 +45,7 @@
     starIcon: $('#star-icon'),
     storyTitleBtn: $('#story-title-btn'),
     storyTitle: $('#story-title'),
+    artImgs: $$('.art-img'),
     lullabyTitleBtn: $('#lullaby-title-btn'),
     lullabyTitle: $('#lullaby-title'),
     progressFill: $('#progress-fill'),
@@ -76,6 +77,8 @@
   let pendingAutoplay = false;
   let sheetKind = null;
   let swRegistered = false;
+  let artSeq = 0;          // 삽화 전환 중복 방지 토큰
+  let artTop = -1;         // 지금 맨 위에 보이는 삽화 레이어 index
 
   const state = {
     name: '',
@@ -87,6 +90,7 @@
     playing: false,
     favs: [],
     tab: 'today',
+    artIdx: -1,       // 지금 보이는 동화 삽화의 index
   };
 
   /* ---------------- utilities ---------------- */
@@ -122,6 +126,77 @@
   }
 
   function audioUrl(item) { return 'audio/' + item.file; }
+
+  function storyImage(story) {
+    return (story && (story.image || ('images/' + story.id + '.webp'))) || '';
+  }
+
+  /* ---------------- 동화 삽화 ---------------- */
+
+  function setStoryArt(idx) {
+    if (!catalog || !el.artImgs.length) return;
+    if (idx === state.artIdx) return;
+    const story = catalog.stories[idx];
+    if (!story) return;
+    const src = storyImage(story);
+    const layers = el.artImgs;
+    const top = artTop >= 0 ? layers[artTop] : null;
+    state.artIdx = idx;
+
+    // 지금 보이는 삽화면 진행 중이던 전환만 취소하고 끝
+    if (top && top.getAttribute('src') === src) {
+      artSeq++;
+      layers.forEach((im) => {
+        if (im === top) return;
+        im.onload = null;
+        im.onerror = null;
+        im.classList.remove('on');
+        im.removeAttribute('src');
+        im.style.zIndex = '';
+      });
+      top.style.zIndex = '';
+      return;
+    }
+
+    const seq = ++artSeq;
+    const next = layers.find((im) => im !== top) || layers[0];
+    if (!next) return;
+
+    const reveal = () => {
+      if (seq !== artSeq) return;
+      next.onload = null;
+      next.onerror = null;
+      next.style.zIndex = '2';
+      if (top) top.style.zIndex = '1';
+      next.classList.add('on');
+      artTop = layers.indexOf(next);
+      // 새 삽화가 완전히 덮은 뒤에 이전 삽화를 내린다
+      setTimeout(() => {
+        if (seq !== artSeq) return;
+        layers.forEach((im) => {
+          if (im === next) return;
+          im.classList.remove('on');
+          im.removeAttribute('src');
+          im.style.zIndex = '';
+        });
+        next.style.zIndex = '';
+      }, 950);
+    };
+
+    next.classList.remove('on');
+    next.onload = reveal;
+    next.onerror = reveal;
+    next.setAttribute('src', src);
+    if (next.complete && next.naturalWidth > 0) reveal();
+  }
+
+  function preloadStoryArt() {
+    if (!catalog) return;
+    catalog.stories.forEach((s) => {
+      const im = new Image();
+      im.src = storyImage(s);
+    });
+  }
 
   function validIndices(v) {
     return !!v && Number.isInteger(v.story) && Number.isInteger(v.lullaby) &&
@@ -406,9 +481,18 @@
       main.className = 'fav-main';
       main.setAttribute('aria-label', story.title + ' 재생');
 
+      const thumb = document.createElement('span');
+      thumb.className = 'fav-thumb';
+      const thumbImg = document.createElement('img');
+      thumbImg.src = storyImage(story);
+      thumbImg.alt = '';
+      thumbImg.draggable = false;
+      thumbImg.loading = 'lazy';
       const play = document.createElement('span');
       play.className = 'fav-play';
       play.innerHTML = '<svg><use href="#i-play"/></svg>';
+      thumb.appendChild(thumbImg);
+      thumb.appendChild(play);
 
       const text = document.createElement('span');
       text.className = 'fav-text';
@@ -423,7 +507,7 @@
       sub.appendChild(subText);
       text.appendChild(title);
       text.appendChild(sub);
-      main.appendChild(play);
+      main.appendChild(thumb);
       main.appendChild(text);
 
       const del = document.createElement('button');
@@ -463,6 +547,7 @@
 
     el.storyTitle.textContent = story.title;
     el.lullabyTitle.textContent = lul.title;
+    setStoryArt(state.story);
 
     let label = '동화';
     if (p === 'lullaby' || (p === 'gap' && state.pending === 'lullaby')) label = '자장가';
@@ -592,6 +677,15 @@
       b.type = 'button';
       b.className = 'sheet-item' + (i === current ? ' on' : '');
       b.dataset.idx = String(i);
+
+      if (kind === 'story') {
+        const thumb = document.createElement('img');
+        thumb.className = 'si-thumb';
+        thumb.src = storyImage(it);
+        thumb.alt = '';
+        thumb.draggable = false;
+        b.appendChild(thumb);
+      }
 
       const t = document.createElement('span');
       t.className = 'si-title';
@@ -801,6 +895,7 @@
       : [];
 
     initToday();
+    preloadStoryArt();
     updateUI();
     updateMediaMeta();
     renderLibrary();

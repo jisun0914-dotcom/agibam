@@ -258,10 +258,43 @@ svg { display: block; }
   100% { transform: scale(1); }
 }
 
+/* 동화 삽화 — 카드 배경에 자연스럽게 스며들도록 가장자리를 부드럽게 마스킹 */
+.story-art {
+  position: relative;
+  width: 208px;
+  max-width: 78%;
+  aspect-ratio: 1 / 1;
+  margin: 4px auto 0;
+  border-radius: 30px;
+  overflow: hidden;
+  background: #241C38;
+  -webkit-mask-image: radial-gradient(closest-side, #000 62%, rgba(0, 0, 0, .62) 84%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 62%, rgba(0, 0, 0, .62) 84%, transparent 100%);
+}
+
+.art-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  z-index: 0;
+  transform: scale(1.04);
+  transition: opacity .55s ease, transform .85s ease;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+.art-img.on {
+  opacity: 1;
+  transform: scale(1);
+}
+
 .combo-title {
   display: block;
   width: 100%;
-  margin-top: 12px;
+  margin-top: 10px;
   padding: 2px 4px;
   font-size: 21px;
   font-weight: 500;
@@ -423,17 +456,35 @@ svg { display: block; }
   border-radius: 14px;
 }
 
-.fav-play {
+.fav-thumb {
+  position: relative;
   flex: none;
-  width: 42px;
-  height: 42px;
+  width: 50px;
+  height: 50px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #241C38;
+  box-shadow: 0 0 0 1px rgba(247, 231, 169, .09);
+}
+.fav-thumb img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+.fav-play {
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  width: 21px;
+  height: 21px;
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: var(--accent-soft);
+  background: rgba(38, 30, 59, .84);
   color: var(--accent);
 }
-.fav-play svg { width: 18px; height: 18px; margin-left: 2px; }
+.fav-play svg { width: 10px; height: 10px; margin-left: 1px; }
 
 .fav-text { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
 .fav-title {
@@ -568,6 +619,15 @@ svg { display: block; }
 }
 .sheet-item:active { background: rgba(255, 255, 255, .05); }
 .sheet-item .si-title { flex: 1; min-width: 0; font-weight: 400; line-height: 1.4; }
+.sheet-item .si-thumb {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  object-fit: cover;
+  background: #241C38;
+  box-shadow: 0 0 0 1px rgba(247, 231, 169, .08);
+}
 .sheet-item .si-right { display: inline-flex; align-items: center; gap: 10px; flex: none; }
 .sheet-item .si-dur { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .sheet-item .si-check { width: 19px; height: 19px; color: var(--accent); opacity: 0; }
@@ -581,6 +641,7 @@ svg { display: block; }
 @media (max-height: 640px) {
   .onboard-moon { width: 108px; height: 108px; }
   .combo-card { padding: 16px 20px 22px; }
+  .story-art { width: 164px; }
   .player { margin-top: 18px; }
   .controls { margin-top: 12px; }
 }

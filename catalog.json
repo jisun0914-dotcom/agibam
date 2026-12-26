@@ -1,5 +1,6 @@
 {
   "app": "아기밤",
+  "version": "20261226-2",
   "generatedAt": "2026-12-26",
   "voice": "ko-kr-storyteller-9",
   "stories": [
@@ -7,6 +8,7 @@
       "id": "story-01-cloud",
       "title": "달님 이불을 덮은 아기 구름",
       "file": "story-01-cloud.mp3",
+      "image": "images/story-01-cloud.webp",
       "seconds": 134.07,
       "description": "몽글몽글 아기 구름이 하늘에서 둥실둥실 놀다가 달님에게 별빛 이불을 덮고 잠드는 이야기"
     },
@@ -14,6 +16,7 @@
       "id": "story-02-bunny",
       "title": "포근한 이불 속 아기 토끼",
       "file": "story-02-bunny.mp3",
+      "image": "images/story-02-bunny.webp",
       "seconds": 141.85,
       "description": "아기 토끼가 달빛 정원을 산책하고 돌아와 이끼 이불 속에서 잠드는 이야기"
     },
@@ -21,6 +24,7 @@
       "id": "story-03-whale",
       "title": "별빛 바다의 아기 고래",
       "file": "story-03-whale.mp3",
+      "image": "images/story-03-whale.webp",
       "seconds": 138.55,
       "description": "아기 고래가 별빛 가득한 밤바다를 헤엄치며 잔잔한 파도 소리에 잠드는 이야기"
     },
@@ -28,6 +32,7 @@
       "id": "story-04-squirrel",
       "title": "도토리 베개를 벤 아기 다람쥐",
       "file": "story-04-squirrel.mp3",
+      "image": "images/story-04-squirrel.webp",
       "seconds": 131.95,
       "description": "아기 다람쥐가 따뜻한 나무 구멍 집에서 도토리 베개를 베고 잠드는 이야기"
     },
@@ -35,6 +40,7 @@
       "id": "story-05-train",
       "title": "꿈나라로 가는 졸졸 기차",
       "file": "story-05-train.mp3",
+      "image": "images/story-05-train.webp",
       "seconds": 128.31,
       "description": "졸졸 기차를 타고 느리게 칙칙폭폭 달려 별빛 역에 도착해 잠드는 이야기"
     }
