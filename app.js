@@ -1,7 +1,8 @@
 (() => {
   'use strict';
 
-  const V = '20261226-5';
+  const V = '20261226-6';
+  const AUDIO_V = '20261226-5'; // 마지막으로 음원이 바뀐 버전 — 음원마다 바뀐 경우에만 catalog의 rev로 따로 올린다
   const GAP_MS = 1500;       // 동화 → 자장가 → 끝 멘트 사이 1.5초 쉼
   const LULLABY_VOL = 0.45;  // 자장가가 동화보다 약 7dB 크므로 낮춰 재생
   const FADE_MS = 1500;      // 자장가 페이드인
@@ -143,7 +144,7 @@
     return catalog.outro;
   }
 
-  function audioUrl(item) { return 'audio/' + item.file + '?v=' + V; }
+  function audioUrl(item) { return 'audio/' + item.file + '?v=' + (item.rev || AUDIO_V); }
 
   function storyImage(story) {
     return (story && (story.image || ('images/' + story.id + '.webp'))) || '';

@@ -217,7 +217,7 @@ svg { display: block; }
 
 .topbar {
   flex: none;
-  height: calc(58px + var(--safe-top));
+  height: calc(48px + var(--safe-top));
   padding-top: var(--safe-top);
   display: flex;
   align-items: center;
@@ -244,7 +244,7 @@ svg { display: block; }
   overflow-y: auto;
   overflow-x: hidden;
   -webkit-overflow-scrolling: touch;
-  padding: 6px 20px 20px;
+  padding: 4px 20px 12px;
   display: flex;
   flex-direction: column;
 }
@@ -255,8 +255,8 @@ svg { display: block; }
   margin: auto 0;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding-bottom: 6px;
+  gap: 10px;
+  padding-bottom: 2px;
 }
 
 /* 콤보 카드 */
@@ -265,7 +265,7 @@ svg { display: block; }
   background: linear-gradient(180deg, rgba(80, 58, 132, .68) 0%, rgba(58, 43, 96, .74) 100%);
   border: 1px solid var(--violet-line);
   border-radius: 28px;
-  padding: 20px 22px 26px;
+  padding: 14px 22px 16px;
   box-shadow: 0 24px 60px rgba(8, 5, 18, .38), inset 0 1px 0 rgba(255, 255, 255, .08);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
@@ -275,7 +275,7 @@ svg { display: block; }
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 40px;
+  min-height: 34px;
   position: relative;
 }
 
@@ -313,10 +313,10 @@ svg { display: block; }
 /* 동화 삽화 — 카드 배경에 자연스럽게 스며들도록 가장자리를 부드럽게 마스킹 */
 .story-art {
   position: relative;
-  width: 208px;
+  width: 164px;
   max-width: 78%;
   aspect-ratio: 1 / 1;
-  margin: 4px auto 0;
+  margin: 2px auto 0;
   border-radius: 30px;
   overflow: hidden;
   background: #2A1F49;
@@ -346,7 +346,7 @@ svg { display: block; }
 .combo-title {
   display: block;
   width: 100%;
-  margin-top: 10px;
+  margin-top: 6px;
   padding: 2px 4px;
   font-size: 21px;
   font-weight: 500;
@@ -363,8 +363,8 @@ svg { display: block; }
   justify-content: center;
   gap: 6px;
   width: 100%;
-  margin-top: 8px;
-  padding: 4px 4px;
+  margin-top: 2px;
+  padding: 2px 4px;
   font-size: 14.5px;
   font-weight: 300;
   color: var(--text-dim);
@@ -373,7 +373,7 @@ svg { display: block; }
 .combo-sub svg { width: 15px; height: 15px; flex: none; opacity: .85; }
 .combo-sub.on { color: var(--accent); }
 
-.player { margin-top: 26px; }
+.player { margin-top: 14px; }
 
 .progress {
   height: 3px;
@@ -392,7 +392,7 @@ svg { display: block; }
 .times {
   display: flex;
   justify-content: space-between;
-  margin-top: 9px;
+  margin-top: 5px;
   font-size: 12px;
   font-weight: 300;
   color: var(--muted);
@@ -403,8 +403,8 @@ svg { display: block; }
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 30px;
-  margin-top: 18px;
+  gap: 26px;
+  margin-top: 8px;
 }
 
 .ctrl {
@@ -420,15 +420,15 @@ svg { display: block; }
 .ctrl:active { transform: scale(.9); background: rgba(255, 255, 255, .05); }
 
 .ctrl.play {
-  width: 78px;
-  height: 78px;
+  width: 60px;
+  height: 60px;
   background: var(--accent);
   color: #2A1C50;
-  box-shadow: 0 0 0 9px rgba(247, 231, 169, .07), 0 12px 30px rgba(0, 0, 0, .38);
+  box-shadow: 0 0 0 8px rgba(247, 231, 169, .07), 0 12px 30px rgba(0, 0, 0, .38);
   transition: transform .12s ease, box-shadow .2s;
 }
-.ctrl.play svg { width: 32px; height: 32px; }
-.ctrl.play:active { transform: scale(.95); background: var(--accent); box-shadow: 0 0 0 9px rgba(247, 231, 169, .12), 0 8px 20px rgba(0, 0, 0, .38); }
+.ctrl.play svg { width: 26px; height: 26px; }
+.ctrl.play:active { transform: scale(.95); background: var(--accent); box-shadow: 0 0 0 8px rgba(247, 231, 169, .12), 0 8px 20px rgba(0, 0, 0, .38); }
 .ctrl.play #play-icon, .ctrl.play use { pointer-events: none; }
 
 /* 아래 줄: 1회/반복 + 다른 조합 */
@@ -441,7 +441,7 @@ svg { display: block; }
 
 .seg {
   display: flex;
-  padding: 4px;
+  padding: 3px;
   border-radius: 999px;
   background: rgba(50, 36, 88, .78);
   border: 1px solid var(--line);
@@ -450,7 +450,7 @@ svg { display: block; }
 }
 .seg button {
   min-width: 66px;
-  height: 38px;
+  height: 36px;
   padding: 0 14px;
   border-radius: 999px;
   font-size: 14px;
@@ -467,7 +467,7 @@ svg { display: block; }
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  height: 48px;
+  height: 44px;
   padding: 0 18px;
   border-radius: 999px;
   border: 1px solid var(--violet-line);
@@ -697,12 +697,16 @@ svg { display: block; }
 .sheet-form { padding: 10px 24px 8px; margin-top: 0; }
 .sheet-form .btn-primary { height: 50px; }
 
+@media (max-height: 700px) {
+  .story-art { width: 144px; }
+}
+
 @media (max-height: 640px) {
   .onboard-moon { width: 108px; height: 108px; }
-  .combo-card { padding: 16px 20px 22px; }
-  .story-art { width: 164px; }
-  .player { margin-top: 18px; }
-  .controls { margin-top: 12px; }
+  .combo-card { padding: 12px 20px 14px; }
+  .story-art { width: 144px; }
+  .player { margin-top: 12px; }
+  .controls { margin-top: 6px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
