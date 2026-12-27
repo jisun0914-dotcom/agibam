@@ -1,6 +1,6 @@
 {
   "app": "아기밤",
-  "version": "20261227-8",
+  "version": "20261227-9",
   "generatedAt": "2026-12-27",
   "voice": "ko-kr-storyteller-9",
   "stories": [
@@ -59,7 +59,7 @@
       "file": "story-07-fox.mp3",
       "image": "images/story-07-fox.webp",
       "rev": "20261227-8",
-      "seconds": 134.80,
+      "seconds": 134.8,
       "description": "빨간 단풍잎 우산을 쓰고 가을 숲길을 걸으며 다람쥐·고슴도치 친구에게 인사하고 호박등 오두막에서 쉬는 이야기"
     },
     {
@@ -70,6 +70,24 @@
       "rev": "20261227-8",
       "seconds": 131.39,
       "description": "버터 빵 냄새를 따라 숲속 빵집에서 갓 구운 꿀빵을 나누어 먹고 저녁놀 아래 돌아와 좋은 꿈을 꾸는 이야기"
+    },
+    {
+      "id": "story-09-car",
+      "title": "밤길을 달리는 아기 자동차",
+      "file": "story-09-car.mp3",
+      "image": "images/story-09-car.webp",
+      "rev": "20261227-9",
+      "seconds": 144.62,
+      "description": "별빛 언덕의 밤길을 천천히 달리며 잠이 덜 든 아기 토끼·고양이·오리에게 인사를 건네고, 폭신한 차고 이불 속에서 잠드는 이야기"
+    },
+    {
+      "id": "story-10-moral",
+      "title": "조금 느려도 괜찮은 아기 거북이",
+      "file": "story-10-moral.mp3",
+      "image": "images/story-10-moral.webp",
+      "rev": "20261227-9",
+      "seconds": 144.04,
+      "description": "천천히 걷는 아기 거북이가 달빛 이슬·반딧불이·하얀 꽃을 보며 연못가 잔치에 도착해 꽃을 나누고 포근히 잠드는 이야기"
     }
   ],
   "lullabies": [
@@ -107,6 +125,46 @@
       "file": "lullaby-05-rain-piano.mp3",
       "seconds": 118.85,
       "description": "아주 잔잔한 밤빗소리가 깔린 부드러운 피아노 연주곡, 가사 없음, 55 BPM"
+    },
+    {
+      "id": "lullaby-06-celesta",
+      "title": "첼레스타 자장가",
+      "file": "lullaby-06-celesta.mp3",
+      "rev": "20261227-9",
+      "seconds": 117.11,
+      "description": "맑고 부드러운 첼레스타·글로켄슈필 단독 연주곡, 가사 없음, 55 BPM"
+    },
+    {
+      "id": "lullaby-07-cello",
+      "title": "첼로 자장가",
+      "file": "lullaby-07-cello.mp3",
+      "rev": "20261227-9",
+      "seconds": 115.83,
+      "description": "따뜻하고 낮은 첼로 독주와 은은한 패드 연주곡, 가사 없음, 54 BPM"
+    },
+    {
+      "id": "lullaby-08-flute",
+      "title": "플루트 자장가",
+      "file": "lullaby-08-flute.mp3",
+      "rev": "20261227-9",
+      "seconds": 118.3,
+      "description": "부드러운 나무 플루트와 따뜻한 패드 연주곡, 가사 없음, 56 BPM"
+    },
+    {
+      "id": "lullaby-09-wave-piano",
+      "title": "파도 피아노 자장가",
+      "file": "lullaby-09-wave-piano.mp3",
+      "rev": "20261227-9",
+      "seconds": 117.08,
+      "description": "잔잔한 밤파도 소리가 깔린 부드러운 피아노 연주곡, 가사 없음, 55 BPM"
+    },
+    {
+      "id": "lullaby-10-windchime",
+      "title": "풍경 하프 자장가",
+      "file": "lullaby-10-windchime.mp3",
+      "rev": "20261227-9",
+      "seconds": 116.62,
+      "description": "은은한 풍경(윈드차임)과 부드러운 하프 연주곡, 가사 없음, 56 BPM"
     }
   ],
   "outro": {
@@ -119,7 +177,10 @@
   "outroPersonal": [
     {
       "id": "outro-yudam",
-      "names": ["유담", "유담이"],
+      "names": [
+        "유담",
+        "유담이"
+      ],
       "title": "끝 멘트",
       "file": "outro-yudam.mp3",
       "seconds": 4.27,
@@ -127,7 +188,11 @@
     },
     {
       "id": "outro-dami",
-      "names": ["다미", "다미야", "유다미"],
+      "names": [
+        "다미",
+        "다미야",
+        "유다미"
+      ],
       "file": "outro-dami.mp3",
       "rev": "20261226-7",
       "seconds": 5.11,

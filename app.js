@@ -1,11 +1,28 @@
 (() => {
   'use strict';
 
-  const V = '20261227-8';
+  const V = '20261227-9';
   const AUDIO_V = '20261226-5'; // 마지막으로 음원이 바뀐 버전 — 음원마다 바뀐 경우에만 catalog의 rev로 따로 올린다
   const GAP_MS = 1500;       // 동화 → 자장가 → 끝 멘트 사이 1.5초 쉼
   const LULLABY_VOL = 0.45;  // 자장가가 동화보다 약 7dB 크므로 낮춰 재생
   const FADE_MS = 1500;      // 자장가 페이드인
+
+  // 무료로 들을 수 있는 유일한 조합 (첫 번째 대표 조합)
+  const FREE_STORY_ID = 'story-01-cloud';
+  const FREE_LULLABY_ID = 'lullaby-01-musicbox';
+
+  // 비공개 방문·결제 통계 (지선님 전용, 일반 UI에는 노출하지 않는다)
+  const CNT_API = 'https://abacus.jasoncameron.dev';
+  const CNT_NS = 'agibam-github-io';
+
+  // 실시간 아이 이름 끝 멘트 (Supabase Edge Function — 받침에 맞는 아/야를 서버가 고른다)
+  const LIVE_OUTRO_API = 'https://ppiidimdbncxfkdbivzc.supabase.co/functions/v1/agibam-outro';
+  const EXCLUDE_KEY = 'agibam.exclude_visit';
+  const UNLOCK_KEY = 'agibam.unlocked';
+  const STATS_AUTH_KEY = 'agibam.stats_auth';
+  // 비밀번호는 평문 대신 해시로만 둔다 ("agibam-stats:" + 4자리 코드)
+  const PASS_SHA256 = 'e398416c6a8a5d42ffc90006be5ae7417d40a1be030938eec83cf2babd785016';
+  const PASS_FNV = 0xbf730259;
 
   const KEY = {
     name: 'agibam.name',
@@ -14,6 +31,12 @@
     last: 'agibam.last',
     favs: 'agibam.favs',
   };
+
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  function ssGet(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
+  function ssSet(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
 
   const store = {
     get(k, fallback) {
@@ -38,6 +61,8 @@
     nameInput: $('#name-input'),
     nameBtn: $('#name-btn'),
     appTitle: $('#app-title'),
+    timerBtn: $('#timer-btn'),
+    timerText: $('#timer-text'),
     content: $('.content'),
     viewToday: $('#view-today'),
     viewLibrary: $('#view-library'),
@@ -67,6 +92,28 @@
     nameSheet: $('#name-sheet'),
     nameEditForm: $('#name-edit-form'),
     nameEditInput: $('#name-edit-input'),
+    freeBadge: $('#free-badge'),
+    lockBanner: $('#lock-banner'),
+    storyArt: $('#story-art'),
+    paywall: $('#paywall'),
+    pwBuy: $('#pw-buy'),
+    pwClose: $('#pw-close'),
+    pwRestore: $('#pw-restore'),
+    passSheet: $('#pass-sheet'),
+    passForm: $('#pass-form'),
+    passInput: $('#pass-input'),
+    passError: $('#pass-error'),
+    statsSheet: $('#stats-sheet'),
+    stToday: $('#st-today'),
+    stTotal: $('#st-total'),
+    stInstall: $('#st-install'),
+    stPaywall: $('#st-paywall'),
+    stUnlock: $('#st-unlock'),
+    stExclude: $('#st-exclude'),
+    stExcludeState: $('#st-exclude-state'),
+    stRefresh: $('#st-refresh'),
+    stClose: $('#st-close'),
+    toast: $('#toast'),
     audio: $('#player'),
   };
 
@@ -80,6 +127,12 @@
   let swRegistered = false;
   let artSeq = 0;          // 삽화 전환 중복 방지 토큰
   let artTop = -1;         // 지금 맨 위에 보이는 삽화 레이어 index
+  let toastTimer = null;
+  let artTaps = [];        // 삽화 5번 탭 제스처용 타임스탬프
+  let timerTick = null;    // 자동 종료 타이머 1초 갱신
+  let sleepFadeTimer = null;
+  let outroLoadTimer = null; // 실시간 끝 멘트 로드 실패 감시 (타임아웃 시 기본 멘트로 폴백)
+  let prefetchedOutro = '';  // 미리 불러 둔 실시간 끝 멘트 이름
 
   const state = {
     name: '',
@@ -92,6 +145,10 @@
     favs: [],
     tab: 'today',
     artIdx: -1,       // 지금 보이는 동화 삽화의 index
+    unlocked: false,  // 3,900원 결제(또는 복원)로 전체 해금
+    timerMin: 0,      // 자동 종료 타이머 선택값 (0 | 15 | 30 | 60)
+    timerEndsAt: 0,   // 자동 종료 시각(ms)
+    liveOutroFail: null, // 실시간 끝 멘트를 못 받아온 이름 (기본 멘트로 폴백)
   };
 
   /* ---------------- utilities ---------------- */
@@ -130,8 +187,8 @@
     return String(s || '').replace(/\s+/g, '').trim();
   }
 
-  // 이름 맞춤 끝 멘트 — 추후 임의 이름 TTS 연동 시 이 함수만 확장하면 된다
-  function outroFor(name) {
+  // 이름 맞춤 끝 멘트 — 유담·다미는 미리 녹음한 MP3, 그 외 이름은 실시간 끝 멘트, 이름이 없으면 기본 멘트
+  function personalOutroFor(name) {
     const list = (catalog && catalog.outroPersonal) || [];
     const key = normalizeName(name);
     if (key) {
@@ -141,13 +198,66 @@
       });
       if (hit) return hit;
     }
+    return null;
+  }
+
+  function liveOutroUrl(name) {
+    return LIVE_OUTRO_API + '?name=' + encodeURIComponent(name);
+  }
+
+  function outroFor(name) {
+    const hit = personalOutroFor(name);
+    if (hit) return hit;
+    const n = String(name || '').trim();
+    if (n && state.liveOutroFail !== normalizeName(n)) {
+      return { id: 'outro-live', title: '끝 멘트', file: '', live: true, name: n, seconds: 6, description: n + '아, 이제 꿈나라로 떠날 시간이에요. 잘 자요~' };
+    }
     return catalog.outro;
   }
 
-  function audioUrl(item) { return 'audio/' + item.file + '?v=' + (item.rev || AUDIO_V); }
+  // 실시간 끝 멘트를 미리 한 번 불러 브라우저·CDN 캐시에 올려 둔다 (실패해도 조용히 무시)
+  function prefetchOutro(name) {
+    const n = String(name || '').trim();
+    if (!n || !catalog) return;
+    if (personalOutroFor(n)) return;
+    if (prefetchedOutro === n) return;
+    prefetchedOutro = n;
+    try {
+      fetch(liveOutroUrl(n), { mode: 'cors', credentials: 'omit' }).catch(() => {});
+    } catch (e) {}
+  }
+
+  function clearOutroLoadTimer() {
+    if (outroLoadTimer) { clearTimeout(outroLoadTimer); outroLoadTimer = null; }
+  }
+
+  function audioUrl(item) {
+    if (item && item.live) return liveOutroUrl(item.name);
+    return 'audio/' + item.file + '?v=' + (item.rev || AUDIO_V);
+  }
 
   function storyImage(story) {
     return (story && (story.image || ('images/' + story.id + '.webp'))) || '';
+  }
+
+  /* ---------------- 무료 조합 · 잠금 ---------------- */
+
+  function freeStoryIdx() {
+    const i = catalog ? catalog.stories.findIndex((s) => s.id === FREE_STORY_ID) : -1;
+    return i >= 0 ? i : 0;
+  }
+
+  function freeLullabyIdx() {
+    const i = catalog ? catalog.lullabies.findIndex((l) => l.id === FREE_LULLABY_ID) : -1;
+    return i >= 0 ? i : 0;
+  }
+
+  function isFreeCombo(s, l) {
+    return s === freeStoryIdx() && l === freeLullabyIdx();
+  }
+
+  function isLockedCombo(s, l) {
+    return !state.unlocked && !isFreeCombo(s, l);
   }
 
   /* ---------------- 동화 삽화 ---------------- */
@@ -246,6 +356,13 @@
   }
 
   function initToday() {
+    // 잠금 상태에서는 항상 무료 조합으로 시작해 누구나 바로 들을 수 있게 한다
+    if (!state.unlocked) {
+      state.story = freeStoryIdx();
+      state.lullaby = freeLullabyIdx();
+      saveToday();
+      return;
+    }
     const last = store.get(KEY.last, null);
     const today = store.get(KEY.today, null);
     if (validIndices(today) && today.date === localDate()) {
@@ -293,14 +410,28 @@
   async function loadAndPlay(phase) {
     clearGap();
     clearFade();
+    clearOutroLoadTimer();
     state.phase = phase;
     const item = itemFor(phase);
+    if (phase === 'lullaby') prefetchOutro(state.name);
     try {
       audio.pause();
       audio.src = audioUrl(item);
       audio.loop = (phase === 'lullaby' && state.mode === 'repeat');
       audio.volume = (phase === 'lullaby') ? 0 : 1;
     } catch (e) {}
+    if (phase === 'outro' && item && item.live) {
+      const liveName = item.name;
+      outroLoadTimer = setTimeout(() => {
+        outroLoadTimer = null;
+        if (state.phase !== 'outro' || state.liveOutroFail === normalizeName(liveName)) return;
+        if (audio.readyState < 2) {
+          // 실시간 끝 멘트 응답이 너무 늦으면 기본 끝 멘트로 폴백
+          state.liveOutroFail = normalizeName(liveName);
+          loadAndPlay('outro');
+        }
+      }, 9000);
+    }
     if (phase === 'story') recordLast();
     updateMediaMeta();
     updateUI();
@@ -320,6 +451,7 @@
   function stopToIdle() {
     clearGap();
     clearFade();
+    clearOutroLoadTimer();
     state.phase = 'idle';
     state.playing = false;
     try {
@@ -418,20 +550,21 @@
   }
 
   function applyCombo(story, lullaby, opts = {}) {
+    if (isLockedCombo(story, lullaby)) { openPaywall(); return false; }
     const prev = { story: state.story, lullaby: state.lullaby, phase: state.phase, playing: state.playing, pending: state.pending };
     if (story === state.story && lullaby === state.lullaby && !opts.force) {
       updateUI();
-      return;
+      return true;
     }
     state.story = story;
     state.lullaby = lullaby;
     saveToday();
-    if (opts.play) { loadAndPlay('story'); return; }
+    if (opts.play) { loadAndPlay('story'); return true; }
 
     if (story !== prev.story) {
       if (prev.playing) loadAndPlay('story');
       else { stopToIdle(); updateMediaMeta(); updateUI(); }
-      return;
+      return true;
     }
     // 자장가만 바뀜
     if (prev.playing) {
@@ -448,10 +581,12 @@
       updateMediaMeta();
       updateUI();
     }
+    return true;
   }
 
   function shuffle() {
     const c = randomCombo(state.story, state.lullaby);
+    if (isLockedCombo(c.story, c.lullaby)) { openPaywall(); return; }
     applyCombo(c.story, c.lullaby, { force: true });
   }
 
@@ -490,15 +625,16 @@
     list.forEach((f) => {
       const story = catalog.stories[f.s];
       const lul = catalog.lullabies[f.l];
+      const locked = isLockedCombo(f.s, f.l);
       const li = document.createElement('li');
-      li.className = 'fav';
+      li.className = 'fav' + (locked ? ' locked' : '');
       li.dataset.s = String(f.s);
       li.dataset.l = String(f.l);
 
       const main = document.createElement('button');
       main.type = 'button';
       main.className = 'fav-main';
-      main.setAttribute('aria-label', story.title + ' 재생');
+      main.setAttribute('aria-label', story.title + (locked ? ' 잠김' : ' 재생'));
 
       const thumb = document.createElement('span');
       thumb.className = 'fav-thumb';
@@ -515,16 +651,30 @@
 
       const text = document.createElement('span');
       text.className = 'fav-text';
+      const titleRow = document.createElement('span');
+      titleRow.className = 'fav-title-row';
       const title = document.createElement('span');
       title.className = 'fav-title';
       title.textContent = story.title;
+      titleRow.appendChild(title);
+      if (locked) {
+        const lk = document.createElement('span');
+        lk.className = 'fav-lock';
+        lk.innerHTML = '<svg><use href="#i-lock"/></svg>';
+        titleRow.appendChild(lk);
+      } else if (isFreeCombo(f.s, f.l)) {
+        const fb = document.createElement('span');
+        fb.className = 'fav-free';
+        fb.textContent = '무료';
+        titleRow.appendChild(fb);
+      }
       const sub = document.createElement('span');
       sub.className = 'fav-sub';
       sub.innerHTML = '<svg><use href="#i-note"/></svg>';
       const subText = document.createElement('span');
       subText.textContent = lul.title;
       sub.appendChild(subText);
-      text.appendChild(title);
+      text.appendChild(titleRow);
       text.appendChild(sub);
       main.appendChild(thumb);
       main.appendChild(text);
@@ -542,6 +692,7 @@
   }
 
   function playFav(s, l) {
+    if (isLockedCombo(s, l)) { openPaywall(); return; }
     applyCombo(s, l, { force: true, play: true });
     switchTab('today');
     scrollToday();
@@ -568,7 +719,7 @@
     el.lullabyTitle.textContent = lul.title;
     setStoryArt(state.story);
 
-    let label = '동화';
+    let label = '오늘의 잠자리 동화';
     if (p === 'lullaby' || (p === 'gap' && state.pending === 'lullaby')) label = '자장가';
     else if (p === 'outro' || (p === 'gap' && state.pending === 'outro')) label = '잘 자요';
     el.stageLabel.textContent = label;
@@ -609,6 +760,11 @@
     el.starBtn.classList.toggle('on', fav);
     el.starBtn.setAttribute('aria-pressed', fav ? 'true' : 'false');
     el.starIcon.setAttribute('href', fav ? '#i-star-fill' : '#i-star');
+
+    // 무료 배지 · 잠금 배너 · 셔플 자물쇠
+    el.freeBadge.hidden = !isFreeCombo(state.story, state.lullaby);
+    el.lockBanner.hidden = state.unlocked;
+    el.shuffleBtn.classList.toggle('locked', !state.unlocked);
   }
 
   function updateMediaMeta() {
@@ -712,6 +868,19 @@
 
       const right = document.createElement('span');
       right.className = 'si-right';
+      const freeIdx = kind === 'story' ? freeStoryIdx() : freeLullabyIdx();
+      const locked = !state.unlocked && i !== freeIdx;
+      if (locked) {
+        const lk = document.createElement('span');
+        lk.className = 'si-lock';
+        lk.innerHTML = '<svg><use href="#i-lock"/></svg>';
+        right.appendChild(lk);
+      } else if (i === freeIdx) {
+        const fb = document.createElement('span');
+        fb.className = 'si-free';
+        fb.textContent = '무료';
+        right.appendChild(fb);
+      }
       const dur = document.createElement('span');
       dur.className = 'si-dur';
       dur.textContent = fmt(it.seconds);
@@ -745,9 +914,300 @@
   function saveName(raw) {
     const name = String(raw || '').trim().replace(/\s+/g, ' ').slice(0, 12);
     if (!name) return false;
+    if (state.name !== name) state.liveOutroFail = null;
     state.name = name;
     store.set(KEY.name, name);
+    prefetchOutro(name);
     return true;
+  }
+
+  /* ---------------- 3,900원 결제 잠금 · 해금 ---------------- */
+
+  function showToast(msg) {
+    el.toast.textContent = msg;
+    el.toast.hidden = false;
+    el.toast.classList.remove('on');
+    void el.toast.offsetWidth;
+    el.toast.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { el.toast.hidden = true; }, 2800);
+  }
+
+  function billing() {
+    const B = window.AgibamBilling;
+    return (B && typeof B === 'object') ? B : null;
+  }
+
+  function openPaywall() {
+    if (state.unlocked || !catalog) return;
+    el.paywall.hidden = false;
+    countPaywallView();
+  }
+
+  function closePaywall() { el.paywall.hidden = true; }
+
+  function onBuy() {
+    const B = billing();
+    if (B && typeof B.purchase === 'function') {
+      try { B.purchase(); } catch (e) {}
+      return;
+    }
+    showToast('Google Play 앱에서 1회 결제 후 바로 열려요.');
+  }
+
+  function onRestore() {
+    const B = billing();
+    if (B && typeof B.restore === 'function') {
+      try { B.restore(); } catch (e) {}
+      return;
+    }
+    showToast('Google Play 앱에서 구매 복원을 할 수 있어요.');
+  }
+
+  function setUnlocked(on) {
+    const was = state.unlocked;
+    state.unlocked = !!on;
+    if (state.unlocked) lsSet(UNLOCK_KEY, '1');
+    else lsDel(UNLOCK_KEY);
+
+    if (state.unlocked && !was) {
+      countOnce('unlocks-total', 'agibam.counted.unlock');
+      closePaywall();
+    }
+    if (catalog && !state.unlocked && isLockedCombo(state.story, state.lullaby)) {
+      state.story = freeStoryIdx();
+      state.lullaby = freeLullabyIdx();
+      saveToday();
+      stopToIdle();
+    }
+    if (catalog) { updateUI(); updateMediaMeta(); renderLibrary(); }
+  }
+
+  // Android 앱 결제 완료·복원 시 호출하는 콜백 (일반 화면에는 우회 버튼을 두지 않는다)
+  window.agibamSetUnlocked = function (v) { setUnlocked(!!v); };
+
+  /* ---------------- 비공개 방문·결제 통계 ---------------- */
+
+  function kstDay() {
+    const d = new Date(Date.now() + 9 * 3600 * 1000);
+    return d.getUTCFullYear() + String(d.getUTCMonth() + 1).padStart(2, '0') + String(d.getUTCDate()).padStart(2, '0');
+  }
+
+  function visitExcluded() { return lsGet(EXCLUDE_KEY) === '1'; }
+
+  function setExclude(on) {
+    if (on) lsSet(EXCLUDE_KEY, '1');
+    else lsDel(EXCLUDE_KEY);
+  }
+
+  async function cntHit(key) {
+    try {
+      const r = await fetch(CNT_API + '/hit/' + CNT_NS + '/' + encodeURIComponent(key), { cache: 'no-store', credentials: 'omit' });
+      if (!r.ok) return null;
+      const j = await r.json();
+      return (j && typeof j.value === 'number') ? j.value : null;
+    } catch (e) { return null; }
+  }
+
+  async function cntGet(key) {
+    try {
+      const r = await fetch(CNT_API + '/get/' + CNT_NS + '/' + encodeURIComponent(key), { cache: 'no-store', credentials: 'omit' });
+      if (r.status === 404) {
+        // 아직 한 번도 없었던 카운터는 0으로 시작한다 (없을 때만 새로 만들어 둔다)
+        try {
+          await fetch(CNT_API + '/create/' + CNT_NS + '/' + encodeURIComponent(key) + '?initializer=0', { cache: 'no-store', credentials: 'omit' });
+        } catch (e) {}
+        return 0;
+      }
+      if (!r.ok) return null;
+      const j = await r.json();
+      return (j && typeof j.value === 'number') ? j.value : null;
+    } catch (e) { return null; }
+  }
+
+  // 기기당 한 번만 세는 카운터 (로컬 표시가 저장된 뒤에만 실제로 올린다)
+  function countOnce(key, flagKey) {
+    if (visitExcluded()) return;
+    if (lsGet(flagKey) === '1') return;
+    cntHit(key).then((v) => { if (v !== null) lsSet(flagKey, '1'); });
+  }
+
+  function countVisit() {
+    if (visitExcluded()) return;
+    const day = kstDay();
+    // 누적 방문: 기기당 1회
+    countOnce('visitors-total', 'agibam.counted.total');
+    // 오늘 방문: 기기당 하루 1회 (한국 시간 기준)
+    if (lsGet('agibam.counted.day') !== day) {
+      lsSet('agibam.counted.day', day);
+      cntHit('visitors-' + day).then((v) => {
+        if (v === null && lsGet('agibam.counted.day') === day) lsDel('agibam.counted.day');
+      });
+    }
+    // 앱 실행(추정 다운로드): Android WebView(앱)에서 기기당 1회
+    const isApp = !!window.AgibamBilling || /AgibamApp|wv/i.test(navigator.userAgent || '');
+    if (isApp) countOnce('app-installs-total', 'agibam.counted.install');
+  }
+
+  function countPaywallView() {
+    if (visitExcluded()) return;
+    if (ssGet('agibam.counted.paywall') === '1') return;
+    ssSet('agibam.counted.paywall', '1');
+    cntHit('paywall-views-total');
+  }
+
+  const statText = (n, unit) => (n === null || n === undefined) ? '—' : (Number(n).toLocaleString('ko-KR') + unit);
+
+  async function loadStats() {
+    const dayKey = 'visitors-' + kstDay();
+    el.stToday.textContent = '…';
+    el.stTotal.textContent = '…';
+    el.stInstall.textContent = '…';
+    el.stPaywall.textContent = '…';
+    el.stUnlock.textContent = '…';
+    const [today, total, install, paywall, unlock] = await Promise.all([
+      cntGet(dayKey), cntGet('visitors-total'), cntGet('app-installs-total'), cntGet('paywall-views-total'), cntGet('unlocks-total'),
+    ]);
+    el.stToday.textContent = statText(today, '명');
+    el.stTotal.textContent = statText(total, '명');
+    el.stInstall.textContent = statText(install, '명');
+    el.stPaywall.textContent = statText(paywall, '회');
+    el.stUnlock.textContent = statText(unlock, '건');
+  }
+
+  function updateExcludeUI() {
+    const on = visitExcluded();
+    el.stExclude.classList.toggle('on', on);
+    el.stExclude.setAttribute('aria-checked', on ? 'true' : 'false');
+    el.stExcludeState.hidden = !on;
+  }
+
+  function openStatsSheet() {
+    el.statsSheet.hidden = false;
+    updateExcludeUI();
+    loadStats();
+  }
+
+  function closeStatsSheet() { el.statsSheet.hidden = true; }
+
+  /* ---------------- 비공개 통계 비밀번호 ---------------- */
+
+  function fnv1a(str) {
+    let h = 0x811c9dc5;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 0x01000193) >>> 0;
+    }
+    return h >>> 0;
+  }
+
+  async function checkPass(code) {
+    if (!/^\d{4}$/.test(code)) return false;
+    const msg = 'agibam-stats:' + code;
+    if (window.crypto && crypto.subtle && crypto.subtle.digest && window.TextEncoder) {
+      try {
+        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(msg));
+        const hex = Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+        return hex === PASS_SHA256;
+      } catch (e) {}
+    }
+    return fnv1a(msg) === PASS_FNV;
+  }
+
+  function openPassSheet() {
+    if (ssGet(STATS_AUTH_KEY) === '1') { openStatsSheet(); return; }
+    el.passError.hidden = true;
+    el.passInput.value = '';
+    el.passSheet.hidden = false;
+    setTimeout(() => { try { el.passInput.focus(); } catch (e) {} }, 60);
+  }
+
+  function closePassSheet() { el.passSheet.hidden = true; }
+
+  /* ---------------- 자동 종료 타이머 (끔 → 15 → 30 → 60분) ---------------- */
+
+  const TIMER_STEPS = [0, 15, 30, 60];
+
+  function timerLabel() {
+    if (!state.timerEndsAt) return '타이머';
+    const rem = Math.max(1, Math.ceil((state.timerEndsAt - Date.now()) / 60000));
+    return rem + '분';
+  }
+
+  function updateTimerUI() {
+    const on = !!state.timerEndsAt;
+    const txt = timerLabel();
+    el.timerText.textContent = txt;
+    el.timerBtn.classList.toggle('on', on);
+    el.timerBtn.setAttribute('aria-label', on ? ('자동 종료 ' + txt + ' 남음') : '자동 종료 타이머');
+    el.timerBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+
+  function stopTimerTick() {
+    if (timerTick) { clearInterval(timerTick); timerTick = null; }
+  }
+
+  function startTimerTick() {
+    stopTimerTick();
+    timerTick = setInterval(() => {
+      if (!state.timerEndsAt) { stopTimerTick(); updateTimerUI(); return; }
+      if (Date.now() >= state.timerEndsAt) { stopTimerTick(); sleepStop(); return; }
+      updateTimerUI();
+    }, 1000);
+  }
+
+  function cycleTimer() {
+    const i = TIMER_STEPS.indexOf(state.timerMin);
+    const next = TIMER_STEPS[(i + 1) % TIMER_STEPS.length];
+    state.timerMin = next;
+    if (next > 0) {
+      state.timerEndsAt = Date.now() + next * 60000;
+      startTimerTick();
+    } else {
+      state.timerEndsAt = 0;
+      stopTimerTick();
+    }
+    updateTimerUI();
+  }
+
+  // 타이머 종료: 2초 볼륨 페이드아웃 후 정지 (재생 중이 아니면 바로 정리)
+  function sleepStop() {
+    state.timerMin = 0;
+    state.timerEndsAt = 0;
+    stopTimerTick();
+    updateTimerUI();
+    if (sleepFadeTimer) { clearTimeout(sleepFadeTimer); sleepFadeTimer = null; }
+    clearGap();
+    if (state.phase === 'idle') { updateMediaMeta(); updateUI(); return; }
+    if (state.phase === 'gap' || audio.paused) {
+      stopToIdle();
+      updateMediaMeta();
+      updateUI();
+      return;
+    }
+    const from = (typeof audio.volume === 'number') ? audio.volume : 0;
+    fadeVolume(from, 0, 2000);
+    sleepFadeTimer = setTimeout(() => {
+      sleepFadeTimer = null;
+      stopToIdle();
+      updateMediaMeta();
+      updateUI();
+    }, 2040);
+  }
+
+  async function onPassSubmit(ev) {
+    ev.preventDefault();
+    const code = String(el.passInput.value || '').trim();
+    const ok = await checkPass(code);
+    if (!ok) {
+      el.passError.hidden = false;
+      el.passInput.value = '';
+      try { el.passInput.focus(); } catch (e) {}
+      return;
+    }
+    ssSet(STATS_AUTH_KEY, '1');
+    closePassSheet();
+    openStatsSheet();
   }
 
   /* ---------------- 이벤트 ---------------- */
@@ -819,6 +1279,9 @@
       const b = ev.target.closest('.sheet-item');
       if (!b || !sheetKind) return;
       const idx = Number(b.dataset.idx);
+      const ns = sheetKind === 'story' ? idx : state.story;
+      const nl = sheetKind === 'lullaby' ? idx : state.lullaby;
+      if (isLockedCombo(ns, nl)) { closeSheet(); openPaywall(); return; }
       if (sheetKind === 'story') applyCombo(idx, state.lullaby);
       else applyCombo(state.story, idx);
       closeSheet();
@@ -828,8 +1291,43 @@
       if (ev.target.closest('[data-close]')) closeNameSheet();
     });
 
+    // 3,900원 결제 안내 시트
+    el.lockBanner.addEventListener('click', openPaywall);
+    el.pwBuy.addEventListener('click', onBuy);
+    el.pwClose.addEventListener('click', closePaywall);
+    el.pwRestore.addEventListener('click', onRestore);
+    el.paywall.addEventListener('click', (ev) => {
+      if (ev.target.closest('[data-close]')) closePaywall();
+    });
+
+    // 비공개 통계: 동화 삽화를 2.5초 안에 5번 빠르게 탭
+    el.storyArt.addEventListener('click', () => {
+      const now = performance.now();
+      artTaps = artTaps.filter((t) => now - t <= 2500);
+      artTaps.push(now);
+      if (artTaps.length >= 5) { artTaps = []; openPassSheet(); }
+    });
+
+    // 자동 종료 타이머
+    el.timerBtn.addEventListener('click', cycleTimer);
+
+    // 비공개 통계 비밀번호
+    el.passForm.addEventListener('submit', onPassSubmit);
+    el.passInput.addEventListener('input', () => { el.passError.hidden = true; });
+    el.passSheet.addEventListener('click', (ev) => {
+      if (ev.target.closest('[data-close]')) closePassSheet();
+    });
+
+    // 비공개 통계 시트
+    el.statsSheet.addEventListener('click', (ev) => {
+      if (ev.target.closest('[data-close]')) closeStatsSheet();
+    });
+    el.stExclude.addEventListener('click', () => { setExclude(!visitExcluded()); updateExcludeUI(); });
+    el.stRefresh.addEventListener('click', loadStats);
+    el.stClose.addEventListener('click', closeStatsSheet);
+
     document.addEventListener('keydown', (ev) => {
-      if (ev.key === 'Escape') { closeSheet(); closeNameSheet(); }
+      if (ev.key === 'Escape') { closeSheet(); closeNameSheet(); closePaywall(); closePassSheet(); closeStatsSheet(); }
     });
 
     // 오디오 이벤트
@@ -846,6 +1344,8 @@
     });
     audio.addEventListener('loadedmetadata', updateUI);
     audio.addEventListener('durationchange', updateUI);
+    audio.addEventListener('canplay', clearOutroLoadTimer);
+    audio.addEventListener('playing', clearOutroLoadTimer);
     audio.addEventListener('ended', () => {
       if (state.phase === 'story') { recordLast(); goToGap('lullaby'); }
       else if (state.phase === 'lullaby') {
@@ -859,6 +1359,14 @@
       }
     });
     audio.addEventListener('error', () => {
+      clearOutroLoadTimer();
+      // 실시간 끝 멘트를 못 받아오면 기존 기본 끝 멘트로 안전하게 폴백
+      const n = String(state.name || '').trim();
+      if (state.phase === 'outro' && n && !personalOutroFor(n) && state.liveOutroFail !== normalizeName(n)) {
+        state.liveOutroFail = normalizeName(n);
+        loadAndPlay('outro');
+        return;
+      }
       // 파일을 못 읽었을 때는 조용히 멈춤 (콘솔 에러로 남기지 않음)
       if (state.phase !== 'idle') { state.playing = false; updateUI(); }
     });
@@ -898,8 +1406,10 @@
 
     state.name = String(store.get(KEY.name, '') || '');
     state.mode = store.get(KEY.mode, 'once') === 'repeat' ? 'repeat' : 'once';
+    state.unlocked = lsGet(UNLOCK_KEY) === '1';
 
     const params = new URLSearchParams(location.search);
+    const wantStats = params.get('stats') === '1' || location.hash === '#stats';
     const qMode = (params.get('mode') || '').toLowerCase();
     if (qMode === 'once' || qMode === 'repeat') {
       state.mode = qMode;
@@ -914,11 +1424,14 @@
       : [];
 
     initToday();
+    prefetchOutro(state.name);
     preloadStoryArt();
     updateUI();
     updateMediaMeta();
     renderLibrary();
     registerSW();
+    updateTimerUI();
+    countVisit();
 
     if (state.name) {
       showMain();
@@ -929,6 +1442,7 @@
     } else {
       showOnboard();
     }
+    if (wantStats) setTimeout(openPassSheet, 200);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
