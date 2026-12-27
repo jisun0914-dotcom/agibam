@@ -976,7 +976,8 @@ svg { display: block; }
   font-size: 14px;
   color: var(--text-dim);
 }
-.stat-exclude-state { margin-left: auto; font-size: 11.5px; color: var(--accent); }
+.stat-exclude > span:first-child { margin-right: auto; }
+.stat-exclude-state { font-size: 11.5px; color: var(--accent); }
 .switch {
   flex: none;
   position: relative;
