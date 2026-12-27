@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>개인정보처리방침 | 아기밤</title>
+<meta name="description" content="아기밤(kr.lookmal.agibam) 개인정보처리방침">
+<meta name="theme-color" content="#2D1F52">
+<link rel="icon" type="image/png" href="icons/favicon-64.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root {
+  --bg: #1F1738;
+  --bg-top: #2D1F52;
+  --bg-mid: #3E2A6B;
+  --card: #332659;
+  --card-soft: #2B2242;
+  --accent: #F7E7A9;
+  --accent-soft: rgba(247, 231, 169, .12);
+  --accent-line: rgba(247, 231, 169, .26);
+  --line: rgba(214, 190, 255, .16);
+  --text: #F6F1FC;
+  --text-dim: #D3C8E8;
+  --muted: #A79BC6;
+  --font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  font-family: var(--font);
+  font-weight: 400;
+  font-size: 15.5px;
+  line-height: 1.78;
+  letter-spacing: -0.01em;
+  background:
+    radial-gradient(120% 60% at 50% 0%, var(--bg-mid) 0%, rgba(62, 42, 107, 0) 62%),
+    linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 36%, var(--bg) 78%);
+  background-attachment: fixed;
+}
+a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; word-break: break-all; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 28px 16px 64px; }
+
+.hero { text-align: center; padding: 12px 0 22px; }
+.hero img { width: 78px; height: 78px; border-radius: 22px; box-shadow: 0 8px 26px rgba(10, 6, 28, .45), 0 0 0 1px var(--line); }
+.hero .app { margin: 14px 0 2px; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; }
+.hero .dev { margin: 0; color: var(--muted); font-size: 13px; }
+.hero h1 { margin: 18px 0 0; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; color: var(--accent); }
+
+main {
+  background: rgba(51, 38, 89, .86);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 26px 22px 30px;
+  box-shadow: 0 12px 40px rgba(10, 6, 28, .35);
+  backdrop-filter: blur(6px);
+}
+
+.meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  margin: 0 0 8px;
+}
+.meta div { background: var(--card); padding: 11px 13px; min-width: 0; }
+.meta b { display: block; font-size: 11px; font-weight: 600; color: var(--muted); letter-spacing: .04em; margin-bottom: 2px; }
+.meta span { display: block; font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }
+
+h2 {
+  margin: 30px 0 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+h2:first-of-type { margin-top: 22px; }
+h3 { margin: 20px 0 6px; font-size: 15px; font-weight: 700; color: var(--accent); }
+p { margin: 8px 0; color: var(--text-dim); }
+ul, ol { margin: 8px 0; padding-left: 20px; color: var(--text-dim); }
+li { margin: 5px 0; }
+li::marker { color: var(--accent); }
+strong { color: var(--text); font-weight: 600; }
+.lead { margin: 0 0 18px; color: var(--text); font-size: 15.5px; word-break: keep-all; }
+
+.table-scroll { margin: 12px 0 4px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 13.5px; line-height: 1.65; }
+th, td { border: 1px solid var(--line); padding: 10px 11px; text-align: left; vertical-align: top; color: var(--text-dim); }
+th { background: var(--accent-soft); color: var(--accent); font-weight: 600; white-space: nowrap; }
+td strong { display: block; color: var(--text); margin-bottom: 2px; }
+
+.note {
+  margin: 14px 0;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-line);
+  color: var(--text);
+  font-size: 14px;
+  word-break: keep-all;
+}
+.note b { color: var(--accent); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 2px; list-style: none; padding: 0; }
+.chips li {
+  margin: 0;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: var(--card-soft);
+  border: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--text-dim);
+}
+.contact {
+  display: inline-block;
+  margin: 6px 0 2px;
+  padding: 10px 16px;
+  border-radius: 14px;
+  background: var(--accent);
+  color: #2D1F52;
+  font-weight: 700;
+  text-decoration: none;
+  font-size: 14.5px;
+}
+.date {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13px;
+}
+.foot { margin-top: 22px; text-align: center; color: var(--muted); font-size: 12.5px; line-height: 1.9; }
+.foot a { color: var(--text-dim); text-decoration: none; }
+
+@media (min-width: 600px) {
+  .wrap { padding: 44px 24px 80px; }
+  main { padding: 34px 34px 36px; }
+  .meta { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .hero img { width: 88px; height: 88px; }
+}
+@media (max-width: 380px) {
+  .meta { grid-template-columns: 1fr; }
+  main { padding: 22px 16px 26px; }
+}
+@media (max-width: 600px) {
+  .table-scroll { overflow-x: visible; }
+  table { min-width: 0; display: block; font-size: 13.5px; }
+  thead { display: none; }
+  tbody { display: block; }
+  tr {
+    display: block;
+    margin-bottom: 10px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--card-soft);
+  }
+  td {
+    display: block;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    padding: 9px 13px;
+  }
+  tr td:last-child { border-bottom: 0; }
+  tr td:first-child { background: var(--accent-soft); padding: 8px 13px; }
+  tr td:first-child strong { display: inline; color: var(--accent); font-size: 14px; margin: 0; }
+  td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 2px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .04em;
+    color: var(--muted);
+  }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <img src="icons/icon-512.png" alt="아기밤 아이콘">
+    <p class="app">아기밤</p>
+    <p class="dev">개발자 lookmal</p>
+    <h1>개인정보처리방침</h1>
+  </header>
+
+  <main>
+    <p class="lead">아기밤(이하 “앱”)은 아이가 편안히 잠들 수 있도록 동화와 자장가를 들려주는 앱입니다.
+      앱은 회원가입과 로그인이 없으며, 아이 이름(닉네임)은 이용자의 기기 안에만 저장됩니다.
+      이 방침은 앱이 어떤 정보를 어떤 목적으로 다루고, 얼마 동안 보관하며, 이용자가 어떻게 삭제할 수 있는지 알려 드립니다.</p>
+
+    <div class="meta">
+      <div><b>서비스명</b><span>아기밤</span></div>
+      <div><b>개발자</b><span>lookmal</span></div>
+      <div><b>시행일</b><span>2026년 12월 27일</span></div>
+      <div><b>문의처</b><span>jisun0914@naver.com</span></div>
+    </div>
+
+    <h2>1. 수집·이용하는 정보</h2>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>구분</th><th>무엇을</th><th>어떻게·어디에</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>아이 이름<br>(닉네임)</strong></td>
+            <td data-label="무엇을">이용자가 직접 입력한 아이 이름(선택 입력)</td>
+            <td data-label="어떻게·어디에">이용자 기기 내부(localStorage)에만 저장됩니다. 이름을 부르는 맞춤형 끝 멘트 음성을 만들 때에 한해 <strong>이름 텍스트만</strong> 음성 생성 서버(Supabase Edge Function · Google Gemini TTS)에 일시적으로 전달됩니다. 별도의 회원 DB에는 저장하지 않습니다.</td>
+          </tr>
+          <tr>
+            <td><strong>결제 정보</strong></td>
+            <td data-label="무엇을">전체 열기(3,900원, 1회성) 인앱 결제 여부</td>
+            <td data-label="어떻게·어디에">Google Play 인앱 결제로 처리됩니다. 카드번호·계좌 등 결제 수단 정보는 개발자가 수집·저장하지 않습니다. 개발자는 구매·해금 여부(잠금 해제 상태)만 기기에 저장합니다.</td>
+          </tr>
+          <tr>
+            <td><strong>익명 이용 통계</strong></td>
+            <td data-label="무엇을">방문·앱 실행·결제창 열람·해금 횟수</td>
+            <td data-label="어떻게·어디에">개인을 식별할 수 없는 단순 집계 카운터(숫자를 1씩 더하는 방식)만 기록할 수 있습니다. 이름·전화번호·계정·기기 식별자 등 개인을 식별하는 정보는 함께 보내지 않습니다.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>위 정보는 앱의 기능 제공(동화·자장가 재생, 맞춤 끝 멘트, 결제한 기능 열기)과 서비스 개선을 위한 단순 통계 확인 목적으로만 이용합니다.</p>
+
+    <h2>2. 수집하지 않는 정보</h2>
+    <p>아기밤은 다음 정보를 수집하지 않습니다.</p>
+    <ul class="chips">
+      <li>마이크</li>
+      <li>카메라</li>
+      <li>위치</li>
+      <li>연락처</li>
+      <li>사진·파일</li>
+      <li>통화·문자</li>
+      <li>계정·로그인 정보</li>
+    </ul>
+    <p>앱은 인터넷 연결(음원·음성 생성)과 재생 알림·홈 화면 위젯 표시를 위해서만 권한을 사용합니다.</p>
+
+    <h2>3. 보유 및 이용 기간, 삭제 방법</h2>
+    <ul>
+      <li><strong>아이 이름(닉네임)</strong> — 이용자 기기의 저장 공간에만 보관합니다. 앱 안에서 이름을 바꾸거나, 기기의 저장 공간에서 앱 데이터를 삭제하거나, 앱을 삭제하면 즉시 삭제됩니다.</li>
+      <li><strong>맞춤 끝 멘트용으로 전달된 이름 텍스트</strong> — 음성 응답을 만드는 목적에만 일시적으로 사용되며, 개발자의 회원 DB에 보관하지 않습니다.</li>
+      <li><strong>구매·해금 여부</strong> — 이용자 기기에만 저장하며, 앱 데이터 삭제 또는 앱 삭제 시 삭제됩니다. 실제 결제 내역은 Google Play 계정에서 관리됩니다.</li>
+      <li><strong>익명 이용 통계</strong> — 개인을 식별할 수 없는 합계 숫자만 누적 집계로 유지되며, 특정 개인의 기록으로 남지 않습니다.</li>
+    </ul>
+    <div class="note">
+      <b>삭제 방법</b> — 앱 안에서 아이 이름을 바꾸거나, 기기의 <b>설정 &gt; 애플리케이션 &gt; 아기밤 &gt; 저장공간 &gt; 데이터 삭제</b>,
+      또는 <b>앱 삭제</b>만으로 기기에 저장된 모든 정보가 바로 삭제됩니다.
+    </div>
+
+    <h2>4. 제3자 제공 및 처리 위탁</h2>
+    <p>아기밤은 이용자의 개인정보를 판매하지 않으며, 아래의 서비스를 기능 제공에 필요한 범위에서만 이용합니다.</p>
+    <ul>
+      <li><strong>Google Play 인앱 결제</strong> — 전체 열기(3,900원, 1회성) 결제와 구매 복원을 Google Play가 처리합니다.</li>
+      <li><strong>Supabase Edge Function · Google Gemini TTS</strong> — 아이 이름을 부르는 맞춤형 끝 멘트 음성을 만들 때 이름 텍스트만 전달되어 음성을 생성합니다.</li>
+      <li><strong>abacus.jasoncameron.dev</strong> — 개인을 식별하지 않는 방문·실행·결제창 열람·해금 횟수 카운터만 기록합니다.</li>
+    </ul>
+
+    <h2>5. 이용자의 권리와 문의</h2>
+    <p>이용자는 언제든지 기기에 저장된 아이 이름과 앱 데이터를 직접 확인·변경·삭제할 수 있습니다.
+      개인정보 처리에 관한 문의, 불편 사항, 삭제 요청은 아래 메일로 연락해 주세요.</p>
+    <p><a class="contact" href="mailto:jisun0914@naver.com">jisun0914@naver.com</a></p>
+
+    <h2>6. 방침의 변경</h2>
+    <p>이 방침이 바뀌면 변경 내용과 시행일을 이 페이지에 게시합니다. 중요한 변경이 있는 경우 앱 업데이트 안내 등으로 알려 드립니다.</p>
+
+    <p class="date">공고일 및 시행일: 2026년 12월 27일</p>
+  </main>
+
+  <footer class="foot">
+    아기밤 · lookmal · <a href="mailto:jisun0914@naver.com">jisun0914@naver.com</a><br>
+    <a href="./">아기밤 열기</a>
+  </footer>
+</div>
+</body>
+</html>

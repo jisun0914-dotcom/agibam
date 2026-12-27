@@ -1,4 +1,4 @@
-const VERSION = '20261227-10';
+const VERSION = '20261227-11';
 const CACHE = 'agibam-' + VERSION;
 
 const CORE = [
@@ -13,6 +13,7 @@ const CORE = [
   './icons/apple-touch-icon.png',
   './icons/favicon-64.png',
   './og-image.png',
+  './privacy.html',
   './images/story-01-cloud.webp',
   './images/story-02-bunny.webp',
   './images/story-03-whale.webp',

@@ -17,8 +17,17 @@ GitHub Pages: https://jisun0914-dotcom.github.io/agibam/
 | --- | --- | --- |
 | `autoplay` | `1` | 열자마자 동화부터 자동 재생 (브라우저 정책상 사용자 제스처가 없으면 재생 버튼을 눌러야 할 수 있음) |
 | `mode` | `once` / `repeat` | `once`: 동화 → 자장가 → 끝 멘트 후 정지 · `repeat`: 동화 후 자장가 계속 반복 |
+| `#paywall` | 해시 | 페이지가 열리면 3,900원 결제 안내 시트를 바로 띄운다 (Android 위젯의 잠긴 버튼 → 앱 직행). 잠금 해제 상태면 열지 않고, 해시는 주소에서 지운다 |
 
-예: `https://jisun0914-dotcom.github.io/agibam/?autoplay=1&mode=repeat&v=20261227-10`
+예: `https://jisun0914-dotcom.github.io/agibam/?autoplay=1&mode=repeat&v=20261227-11`
+
+## Android 앱 브리지
+- `window.AgibamNative.setSleepTimer(minutes)` — 자동 종료 타이머(0 · 15 · 30 · 60분)를 네이티브 `SharedPreferences('sleep_timer_min')`에 전달한다. 위젯 백그라운드 재생은 이 값이 0보다 크면 해당 시간 뒤 2초 페이드아웃 후 정지한다. 타이머 초기화 때도 저장 값을 보낸다.
+- `window.AgibamBilling.purchase()` · `restore()` · `isUnlocked()` — Google Play 인앱 결제(`agibam_full_unlock`, 3,900원 1회성).
+- `window.agibamSetUnlocked(boolean)` — 네이티브 결제 완료·복원 시 페이지 잠금을 푼다. `window.agibamOpenPaywall()` — 이미 열린 페이지에서 결제 시트를 바로 띄운다.
+
+## 문서
+- `privacy.html` — Google Play 제출용 개인정보처리방침: https://jisun0914-dotcom.github.io/agibam/privacy.html
 
 ## 저장 키 (localStorage)
 - `agibam.name` — 아이 이름
@@ -26,3 +35,5 @@ GitHub Pages: https://jisun0914-dotcom.github.io/agibam/
 - `agibam.today` — 오늘의 조합 `{date, story, lullaby}`
 - `agibam.last` — 직전에 들은 조합(다음 자동 추천에서 제외)
 - `agibam.favs` — 별표 저장한 조합 `[{s, l, ts}]`
+- `agibam.timerMin` · `agibam.timerEndsAt` — 자동 종료 타이머 설정(0/15/30/60분)과 종료 시각(ms)
+- `agibam.unlocked` — 전체 열기(3,900원) 해금 여부 `'1'`

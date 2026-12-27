@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const V = '20261227-10';
+  const V = '20261227-11';
   const AUDIO_V = '20261226-5'; // 마지막으로 음원이 바뀐 버전 — 음원마다 바뀐 경우에만 catalog의 rev로 따로 올린다
   const GAP_MS = 1500;       // 동화 → 자장가 → 끝 멘트 사이 1.5초 쉼
   const LULLABY_VOL = 0.45;  // 자장가가 동화보다 약 7dB 크므로 낮춰 재생
@@ -30,6 +30,8 @@
     today: 'agibam.today',
     last: 'agibam.last',
     favs: 'agibam.favs',
+    timerMin: 'agibam.timerMin',
+    timerEndsAt: 'agibam.timerEndsAt',
   };
 
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
@@ -132,6 +134,7 @@
   let sleepFadeTimer = null;
   let outroLoadTimer = null; // 실시간 끝 멘트 로드 실패 감시 (타임아웃 시 기본 멘트로 폴백)
   let prefetchedOutro = '';  // 미리 불러 둔 실시간 끝 멘트 이름
+  let pendingPaywall = false; // 카탈로그를 불러오기 전에 #paywall 로 열린 경우
 
   const state = {
     name: '',
@@ -984,6 +987,19 @@
   // Android 앱 결제 완료·복원 시 호출하는 콜백 (일반 화면에는 우회 버튼을 두지 않는다)
   window.agibamSetUnlocked = function (v) { setUnlocked(!!v); };
 
+  // Android 위젯(잠긴 버튼 · 셔플 등)에서 앱을 #paywall 로 열거나 이 함수를 부를 때 결제 시트를 바로 띄운다
+  window.agibamOpenPaywall = function () {
+    if (state.unlocked) return;
+    if (!catalog) { pendingPaywall = true; return; }
+    openPaywall();
+  };
+
+  function consumePaywallHash() {
+    if (location.hash !== '#paywall') return;
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    window.agibamOpenPaywall();
+  }
+
   /* ---------------- 비공개 방문·결제 통계 ---------------- */
 
   function kstDay() {
@@ -1126,6 +1142,20 @@
 
   const TIMER_STEPS = [0, 15, 30, 60];
 
+  // Android 위젯(백그라운드 재생)과 자동 종료 타이머 값 공유 — SharedPreferences 'sleep_timer_min'
+  function syncSleepTimer(min) {
+    try {
+      const N = window.AgibamNative;
+      if (N && typeof N.setSleepTimer === 'function') N.setSleepTimer(Number(min) || 0);
+    } catch (e) {}
+  }
+
+  function setTimerMin(min) {
+    state.timerMin = TIMER_STEPS.indexOf(min) >= 0 ? min : 0;
+    lsSet(KEY.timerMin, String(state.timerMin));
+    syncSleepTimer(state.timerMin);
+  }
+
   function timerLabel() {
     if (!state.timerEndsAt) return '타이머';
     const rem = Math.max(1, Math.ceil((state.timerEndsAt - Date.now()) / 60000));
@@ -1157,12 +1187,14 @@
   function cycleTimer() {
     const i = TIMER_STEPS.indexOf(state.timerMin);
     const next = TIMER_STEPS[(i + 1) % TIMER_STEPS.length];
-    state.timerMin = next;
+    setTimerMin(next);
     if (next > 0) {
       state.timerEndsAt = Date.now() + next * 60000;
+      lsSet(KEY.timerEndsAt, String(state.timerEndsAt));
       startTimerTick();
     } else {
       state.timerEndsAt = 0;
+      lsDel(KEY.timerEndsAt);
       stopTimerTick();
     }
     updateTimerUI();
@@ -1170,8 +1202,9 @@
 
   // 타이머 종료: 2초 볼륨 페이드아웃 후 정지 (재생 중이 아니면 바로 정리)
   function sleepStop() {
-    state.timerMin = 0;
+    setTimerMin(0);
     state.timerEndsAt = 0;
+    lsDel(KEY.timerEndsAt);
     stopTimerTick();
     updateTimerUI();
     if (sleepFadeTimer) { clearTimeout(sleepFadeTimer); sleepFadeTimer = null; }
@@ -1307,6 +1340,7 @@
 
     // 자동 종료 타이머
     el.timerBtn.addEventListener('click', cycleTimer);
+    window.addEventListener('hashchange', consumePaywallHash);
 
     // 비공개 통계 비밀번호
     el.passForm.addEventListener('submit', onPassSubmit);
@@ -1405,6 +1439,20 @@
     state.mode = store.get(KEY.mode, 'once') === 'repeat' ? 'repeat' : 'once';
     state.unlocked = lsGet(UNLOCK_KEY) === '1';
 
+    // 자동 종료 타이머 — 저장된 값 복원 (Android 위젯 재생에도 같은 값 전달)
+    const savedTimer = Number(lsGet(KEY.timerMin));
+    const savedTimerEndsAt = Number(lsGet(KEY.timerEndsAt)) || 0;
+    if (TIMER_STEPS.indexOf(savedTimer) > 0 && savedTimerEndsAt > Date.now()) {
+      state.timerMin = savedTimer;
+      state.timerEndsAt = savedTimerEndsAt;
+      startTimerTick();
+    } else {
+      state.timerMin = 0;
+      state.timerEndsAt = 0;
+      if (savedTimer > 0 || savedTimerEndsAt) { lsSet(KEY.timerMin, '0'); lsDel(KEY.timerEndsAt); }
+    }
+    syncSleepTimer(state.timerMin);
+
     const params = new URLSearchParams(location.search);
     const wantStats = params.get('stats') === '1' || location.hash === '#stats';
     const qMode = (params.get('mode') || '').toLowerCase();
@@ -1440,6 +1488,8 @@
       showOnboard();
     }
     if (wantStats) setTimeout(openPassSheet, 200);
+    consumePaywallHash();
+    if (pendingPaywall) { pendingPaywall = false; window.agibamOpenPaywall(); }
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
