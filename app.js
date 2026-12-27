@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const V = '20261227-9';
+  const V = '20261227-10';
   const AUDIO_V = '20261226-5'; // 마지막으로 음원이 바뀐 버전 — 음원마다 바뀐 경우에만 catalog의 rev로 따로 올린다
   const GAP_MS = 1500;       // 동화 → 자장가 → 끝 멘트 사이 1.5초 쉼
   const LULLABY_VOL = 0.45;  // 자장가가 동화보다 약 7dB 크므로 낮춰 재생
@@ -93,7 +93,6 @@
     nameEditForm: $('#name-edit-form'),
     nameEditInput: $('#name-edit-input'),
     freeBadge: $('#free-badge'),
-    lockBanner: $('#lock-banner'),
     storyArt: $('#story-art'),
     paywall: $('#paywall'),
     pwBuy: $('#pw-buy'),
@@ -761,9 +760,8 @@
     el.starBtn.setAttribute('aria-pressed', fav ? 'true' : 'false');
     el.starIcon.setAttribute('href', fav ? '#i-star-fill' : '#i-star');
 
-    // 무료 배지 · 잠금 배너 · 셔플 자물쇠
+    // 무료 배지 · 셔플 자물쇠
     el.freeBadge.hidden = !isFreeCombo(state.story, state.lullaby);
-    el.lockBanner.hidden = state.unlocked;
     el.shuffleBtn.classList.toggle('locked', !state.unlocked);
   }
 
@@ -1292,7 +1290,6 @@
     });
 
     // 3,900원 결제 안내 시트
-    el.lockBanner.addEventListener('click', openPaywall);
     el.pwBuy.addEventListener('click', onBuy);
     el.pwClose.addEventListener('click', closePaywall);
     el.pwRestore.addEventListener('click', onRestore);

@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="styles.css?v=20261227-9">
+<link rel="stylesheet" href="styles.css?v=20261227-10">
 </head>
 <body>
 
@@ -161,14 +161,6 @@
           </button>
         </div>
 
-        <button id="lock-banner" class="lock-banner" type="button" hidden>
-          <span class="lb-icon"><svg><use href="#i-lock"/></svg></span>
-          <span class="lb-text">
-            <span class="lb-title">커피 한 잔 값으로 무제한 재생</span>
-            <span class="lb-sub">동화 10편 · 자장가 10곡 · 3,900원</span>
-          </span>
-          <svg class="lb-chevron"><use href="#i-chevron"/></svg>
-        </button>
       </div>
 
       <div id="view-library" class="view view-library" hidden>
@@ -225,16 +217,18 @@
 <div id="paywall" class="sheet-wrap paywall-wrap" hidden>
   <div class="sheet-backdrop" data-close></div>
   <div class="sheet paywall" role="dialog" aria-modal="true" aria-labelledby="paywall-title">
+    <button id="pw-close" class="pw-close" type="button" aria-label="닫기"><svg><use href="#i-close"/></svg></button>
     <div class="pw-emblem" aria-hidden="true"><svg><use href="#i-lock"/></svg></div>
-    <h2 id="paywall-title" class="pw-title">커피 한 잔 값으로 동화와 자장가 무제한 재생</h2>
-    <p class="pw-sub">동화 10편 · 자장가 10곡 (100가지 조합)</p>
-    <ul class="pw-perks">
-      <li>100조합 평생 무제한</li>
-      <li>홈 화면 원터치 위젯 포함</li>
-    </ul>
-    <div class="pw-price"><span class="pw-amount">3,900원</span><span class="pw-once">1회 결제 · 구독 없음</span></div>
+    <h2 id="paywall-title" class="pw-title">매일 밤, 새로운 꿈나라 여행</h2>
+    <p class="pw-sub">동화 10편 · 자장가 10곡</p>
+    <p class="pw-line">100가지 조합을 평생 무제한으로</p>
+    <p class="pw-perk">
+      <svg class="pw-perk-icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.3 12.3l2.6 2.6 4.9-5.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>홈 화면 원터치 위젯 포함</span>
+    </p>
+    <div class="pw-price"><span class="pw-amount">3,900원</span></div>
+    <p class="pw-once">단 한 번의 결제 · 구독 없음</p>
     <button id="pw-buy" class="btn-primary pw-buy" type="button">3,900원으로 전체 열기</button>
-    <button id="pw-close" class="pw-later" type="button">무료 조합 계속 듣기</button>
     <button id="pw-restore" class="pw-restore" type="button">구매 복원</button>
   </div>
 </div>
@@ -281,6 +275,6 @@
 
 <audio id="player" preload="auto" playsinline></audio>
 
-<script src="app.js?v=20261227-9"></script>
+<script src="app.js?v=20261227-10"></script>
 </body>
 </html>
