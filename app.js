@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const V = '20261227-11';
+  const V = '20261228-12';
   const AUDIO_V = '20261226-5'; // 마지막으로 음원이 바뀐 버전 — 음원마다 바뀐 경우에만 catalog의 rev로 따로 올린다
   const GAP_MS = 1500;       // 동화 → 자장가 → 끝 멘트 사이 1.5초 쉼
   const LULLABY_VOL = 0.45;  // 자장가가 동화보다 약 7dB 크므로 낮춰 재생
@@ -19,6 +19,7 @@
   const LIVE_OUTRO_API = 'https://ppiidimdbncxfkdbivzc.supabase.co/functions/v1/agibam-outro';
   const EXCLUDE_KEY = 'agibam.exclude_visit';
   const UNLOCK_KEY = 'agibam.unlocked';
+  const OWNER_KEY = 'agibam.owner_unlock'; // 비공개 창 전용 — 이 기기 전체 잠금 해제(실제 결제와 구분)
   const STATS_AUTH_KEY = 'agibam.stats_auth';
   // 비밀번호는 평문 대신 해시로만 둔다 ("agibam-stats:" + 4자리 코드)
   const PASS_SHA256 = 'e398416c6a8a5d42ffc90006be5ae7417d40a1be030938eec83cf2babd785016';
@@ -112,6 +113,7 @@
     stUnlock: $('#st-unlock'),
     stExclude: $('#st-exclude'),
     stExcludeState: $('#st-exclude-state'),
+    stOwnerUnlock: $('#st-owner-unlock'),
     stRefresh: $('#st-refresh'),
     stClose: $('#st-close'),
     toast: $('#toast'),
@@ -965,16 +967,27 @@
     showToast('Google Play 앱에서 구매 복원을 할 수 있어요.');
   }
 
-  function setUnlocked(on) {
-    const was = state.unlocked;
-    state.unlocked = !!on;
-    if (state.unlocked) lsSet(UNLOCK_KEY, '1');
-    else lsDel(UNLOCK_KEY);
+  // Android 위젯·재생 서비스 관찰 스크립트가 있으면 상태를 바로 밀어 준다 (일반 브라우저에서는 아무 일도 없음)
+  function pushWidgetSync() {
+    try {
+      if (typeof window.__agibamPush === 'function') window.__agibamPush(true);
+    } catch (e) {}
+  }
 
-    if (state.unlocked && !was) {
-      countOnce('unlocks-total', 'agibam.counted.unlock');
-      closePaywall();
+  function ownerUnlockOn() { return lsGet(OWNER_KEY) === '1'; }
+
+  // 실제 Google Play 결제 상태 (Android 브리지가 있을 때만 true/false, 브라우저는 false)
+  function billingUnlocked() {
+    const B = billing();
+    if (B && typeof B.isUnlocked === 'function') {
+      try { return !!B.isUnlocked(); } catch (e) {}
     }
+    return false;
+  }
+
+  function applyUnlockState() {
+    state.unlocked = ownerUnlockOn() || lsGet(UNLOCK_KEY) === '1';
+    if (state.unlocked) closePaywall();
     if (catalog && !state.unlocked && isLockedCombo(state.story, state.lullaby)) {
       state.story = freeStoryIdx();
       state.lullaby = freeLullabyIdx();
@@ -982,9 +995,30 @@
       stopToIdle();
     }
     if (catalog) { updateUI(); updateMediaMeta(); renderLibrary(); }
+    updateOwnerUnlockUI();
+    pushWidgetSync();
   }
 
   // Android 앱 결제 완료·복원 시 호출하는 콜백 (일반 화면에는 우회 버튼을 두지 않는다)
+  // 대표 기기 전체 잠금 해제(OWNER_KEY) 중에는 결제 상태가 false 로 와도 해금을 유지한다.
+  function setUnlocked(on) {
+    const was = state.unlocked;
+    if (on) lsSet(UNLOCK_KEY, '1');
+    else lsDel(UNLOCK_KEY);
+    applyUnlockState();
+    // 결제 완료 통계는 실제 결제가 새로 열렸을 때만 센다 (대표 해제 토글은 절대 세지 않음)
+    if (on && !was && state.unlocked) countOnce('unlocks-total', 'agibam.counted.unlock');
+  }
+
+  // 비공개 창(비밀번호 3712) 전용 토글 — 이 기기에서만 100조합·셔플·보관함을 전체 해금한다.
+  function setOwnerUnlock(on) {
+    if (on) lsSet(OWNER_KEY, '1');
+    else lsDel(OWNER_KEY);
+    // 끌 때 실제 Google Play 결제가 확인되면 그 해금은 유지한다
+    if (!on && billingUnlocked()) lsSet(UNLOCK_KEY, '1');
+    applyUnlockState();
+  }
+
   window.agibamSetUnlocked = function (v) { setUnlocked(!!v); };
 
   // Android 위젯(잠긴 버튼 · 셔플 등)에서 앱을 #paywall 로 열거나 이 함수를 부를 때 결제 시트를 바로 띄운다
@@ -1096,9 +1130,16 @@
     el.stExcludeState.hidden = !on;
   }
 
+  function updateOwnerUnlockUI() {
+    const on = ownerUnlockOn();
+    el.stOwnerUnlock.classList.toggle('on', on);
+    el.stOwnerUnlock.setAttribute('aria-checked', on ? 'true' : 'false');
+  }
+
   function openStatsSheet() {
     el.statsSheet.hidden = false;
     updateExcludeUI();
+    updateOwnerUnlockUI();
     loadStats();
   }
 
@@ -1354,6 +1395,7 @@
       if (ev.target.closest('[data-close]')) closeStatsSheet();
     });
     el.stExclude.addEventListener('click', () => { setExclude(!visitExcluded()); updateExcludeUI(); });
+    el.stOwnerUnlock.addEventListener('click', () => { setOwnerUnlock(!ownerUnlockOn()); });
     el.stRefresh.addEventListener('click', loadStats);
     el.stClose.addEventListener('click', closeStatsSheet);
 
@@ -1437,7 +1479,7 @@
 
     state.name = String(store.get(KEY.name, '') || '');
     state.mode = store.get(KEY.mode, 'once') === 'repeat' ? 'repeat' : 'once';
-    state.unlocked = lsGet(UNLOCK_KEY) === '1';
+    state.unlocked = ownerUnlockOn() || lsGet(UNLOCK_KEY) === '1';
 
     // 자동 종료 타이머 — 저장된 값 복원 (Android 위젯 재생에도 같은 값 전달)
     const savedTimer = Number(lsGet(KEY.timerMin));

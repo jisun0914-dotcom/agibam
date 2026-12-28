@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="styles.css?v=20261227-11">
+<link rel="stylesheet" href="styles.css?v=20261228-12">
 </head>
 <body>
 
@@ -264,6 +264,13 @@
       <span id="st-exclude-state" class="stat-exclude-state" hidden>제외 중</span>
       <button id="st-exclude" type="button" class="switch" role="switch" aria-checked="false" aria-label="이 기기 방문 제외"><i></i></button>
     </div>
+    <div class="stat-exclude stat-owner">
+      <div class="stat-owner-text">
+        <span>이 기기 전체 잠금 해제</span>
+        <span class="stat-owner-sub">결제 통계에 잡히지 않아요</span>
+      </div>
+      <button id="st-owner-unlock" type="button" class="switch" role="switch" aria-checked="false" aria-label="이 기기 전체 잠금 해제"><i></i></button>
+    </div>
     <div class="stat-actions">
       <button id="st-refresh" type="button" class="stat-btn">새로고침</button>
       <button id="st-close" type="button" class="stat-btn primary">닫기</button>
@@ -275,6 +282,6 @@
 
 <audio id="player" preload="auto" playsinline></audio>
 
-<script src="app.js?v=20261227-11"></script>
+<script src="app.js?v=20261228-12"></script>
 </body>
 </html>

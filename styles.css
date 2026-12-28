@@ -954,6 +954,9 @@ svg { display: block; }
 }
 .stat-exclude > span:first-child { margin-right: auto; }
 .stat-exclude-state { font-size: 11.5px; color: var(--accent); }
+.stat-owner { margin-top: 8px; padding: 10px 16px; }
+.stat-owner-text { display: flex; flex-direction: column; gap: 3px; margin-right: auto; min-width: 0; }
+.stat-owner-sub { font-size: 11.5px; line-height: 1.35; color: var(--muted); }
 .switch {
   flex: none;
   position: relative;
@@ -997,6 +1000,13 @@ svg { display: block; }
   .story-art { width: 144px; }
   .player { margin-top: 12px; }
   .controls { margin-top: 6px; }
+  .sheet-stats { padding-top: 4px; padding-bottom: calc(14px + var(--safe-bottom)); }
+  .stat-list li { padding: 10px 16px; }
+  .stat-note { margin-top: 6px; }
+  .stat-exclude { margin-top: 8px; padding: 9px 16px; }
+  .stat-owner { margin-top: 6px; padding: 8px 16px; }
+  .stat-actions { margin-top: 10px; }
+  .stat-btn { height: 42px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

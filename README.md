@@ -19,7 +19,7 @@ GitHub Pages: https://jisun0914-dotcom.github.io/agibam/
 | `mode` | `once` / `repeat` | `once`: 동화 → 자장가 → 끝 멘트 후 정지 · `repeat`: 동화 후 자장가 계속 반복 |
 | `#paywall` | 해시 | 페이지가 열리면 3,900원 결제 안내 시트를 바로 띄운다 (Android 위젯의 잠긴 버튼 → 앱 직행). 잠금 해제 상태면 열지 않고, 해시는 주소에서 지운다 |
 
-예: `https://jisun0914-dotcom.github.io/agibam/?autoplay=1&mode=repeat&v=20261227-11`
+예: `https://jisun0914-dotcom.github.io/agibam/?autoplay=1&mode=repeat&v=20261228-12`
 
 ## Android 앱 브리지
 - `window.AgibamNative.setSleepTimer(minutes)` — 자동 종료 타이머(0 · 15 · 30 · 60분)를 네이티브 `SharedPreferences('sleep_timer_min')`에 전달한다. 위젯 백그라운드 재생은 이 값이 0보다 크면 해당 시간 뒤 2초 페이드아웃 후 정지한다. 타이머 초기화 때도 저장 값을 보낸다.
@@ -37,3 +37,4 @@ GitHub Pages: https://jisun0914-dotcom.github.io/agibam/
 - `agibam.favs` — 별표 저장한 조합 `[{s, l, ts}]`
 - `agibam.timerMin` · `agibam.timerEndsAt` — 자동 종료 타이머 설정(0/15/30/60분)과 종료 시각(ms)
 - `agibam.unlocked` — 전체 열기(3,900원) 해금 여부 `'1'`
+- `agibam.owner_unlock` — 비공개 창(비밀번호 3712)의 `이 기기 전체 잠금 해제` 토글 `'1'` (실제 결제와 분리, 결제 완료 통계에 잡히지 않음)
