@@ -1,4 +1,4 @@
-const VERSION = '20261228-12';
+const VERSION = '20261230-13';
 const CACHE = 'agibam-' + VERSION;
 
 const CORE = [

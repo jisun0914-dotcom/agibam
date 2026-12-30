@@ -1,6 +1,6 @@
 # 🌙 아기밤
 
-동화 → 자장가 → 끝 멘트로 이어지는 아이 재우기 웹앱(PWA).
+동화 → 아이 이름 잘 자요 → 자장가로 이어지는 아이 재우기 웹앱(PWA).
 GitHub Pages: https://jisun0914-dotcom.github.io/agibam/
 
 ## 구성
@@ -16,10 +16,10 @@ GitHub Pages: https://jisun0914-dotcom.github.io/agibam/
 | 파라미터 | 값 | 설명 |
 | --- | --- | --- |
 | `autoplay` | `1` | 열자마자 동화부터 자동 재생 (브라우저 정책상 사용자 제스처가 없으면 재생 버튼을 눌러야 할 수 있음) |
-| `mode` | `once` / `repeat` | `once`: 동화 → 자장가 → 끝 멘트 후 정지 · `repeat`: 동화 후 자장가 계속 반복 |
+| `mode` | `once` / `repeat` | `once`: 동화 → 잘 자요 → 자장가 후 정지 · `repeat`: 동화 → 잘 자요 1회 후 자장가 계속 반복 |
 | `#paywall` | 해시 | 페이지가 열리면 3,900원 결제 안내 시트를 바로 띄운다 (Android 위젯의 잠긴 버튼 → 앱 직행). 잠금 해제 상태면 열지 않고, 해시는 주소에서 지운다 |
 
-예: `https://jisun0914-dotcom.github.io/agibam/?autoplay=1&mode=repeat&v=20261228-12`
+예: `https://jisun0914-dotcom.github.io/agibam/?autoplay=1&mode=repeat&v=20261230-13`
 
 ## Android 앱 브리지
 - `window.AgibamNative.setSleepTimer(minutes)` — 자동 종료 타이머(0 · 15 · 30 · 60분)를 네이티브 `SharedPreferences('sleep_timer_min')`에 전달한다. 위젯 백그라운드 재생은 이 값이 0보다 크면 해당 시간 뒤 2초 페이드아웃 후 정지한다. 타이머 초기화 때도 저장 값을 보낸다.

@@ -1,9 +1,9 @@
 (() => {
   'use strict';
 
-  const V = '20261228-12';
+  const V = '20261230-13';
   const AUDIO_V = '20261226-5'; // 마지막으로 음원이 바뀐 버전 — 음원마다 바뀐 경우에만 catalog의 rev로 따로 올린다
-  const GAP_MS = 1500;       // 동화 → 자장가 → 끝 멘트 사이 1.5초 쉼
+  const GAP_MS = 1500;       // 동화 → 잘 자요 → 자장가 사이 1.5초 쉼
   const LULLABY_VOL = 0.45;  // 자장가가 동화보다 약 7dB 크므로 낮춰 재생
   const FADE_MS = 1500;      // 자장가 페이드인
 
@@ -143,8 +143,8 @@
     mode: 'once',      // 'once' | 'repeat'
     story: 0,
     lullaby: 0,
-    phase: 'idle',     // 'idle' | 'story' | 'gap' | 'lullaby' | 'outro'
-    pending: null,     // gap 다음 단계 ('lullaby' | 'outro')
+    phase: 'idle',     // 'idle' | 'story' | 'gap' | 'outro' | 'lullaby'
+    pending: null,     // gap 다음 단계 ('outro' | 'lullaby')
     playing: false,
     favs: [],
     tab: 'today',
@@ -417,7 +417,7 @@
     clearOutroLoadTimer();
     state.phase = phase;
     const item = itemFor(phase);
-    if (phase === 'lullaby') prefetchOutro(state.name);
+    if (phase === 'story') prefetchOutro(state.name);
     try {
       audio.pause();
       audio.src = audioUrl(item);
@@ -532,23 +532,24 @@
   function nextTrack() {
     const p = state.phase;
     if (p === 'idle') { loadAndPlay('story'); return; }
-    if (p === 'story') { loadAndPlay('lullaby'); return; }
+    if (p === 'story') { loadAndPlay('outro'); return; }
     if (p === 'gap') {
-      if (state.pending === 'lullaby') loadAndPlay('lullaby');
-      else if (state.pending === 'outro') loadAndPlay('outro');
+      if (state.pending === 'outro') loadAndPlay('outro');
+      else if (state.pending === 'lullaby') loadAndPlay('lullaby');
       return;
     }
-    if (p === 'lullaby') { loadAndPlay('outro'); return; }
-    if (p === 'outro') { finish(); return; }
+    if (p === 'outro') { loadAndPlay('lullaby'); return; }
+    if (p === 'lullaby') { finish(); return; }
   }
 
   function prevTrack() {
     const p = state.phase;
     if (p === 'idle' || p === 'story') { loadAndPlay('story'); return; }
-    if (p === 'lullaby' || p === 'outro') { loadAndPlay('story'); return; }
+    if (p === 'outro') { loadAndPlay('story'); return; }
+    if (p === 'lullaby') { loadAndPlay('outro'); return; }
     if (p === 'gap') {
-      if (state.pending === 'lullaby') loadAndPlay('story');
-      else loadAndPlay('lullaby');
+      if (state.pending === 'lullaby') loadAndPlay('outro');
+      else loadAndPlay('story');
       return;
     }
   }
@@ -570,16 +571,16 @@
       else { stopToIdle(); updateMediaMeta(); updateUI(); }
       return true;
     }
-    // 자장가만 바뀜
+    // 자장가만 바뀜 (새 순서: 동화 → 잘 자요 → 자장가라서 자장가가 마지막 단계)
     if (prev.playing) {
-      if (prev.phase === 'lullaby' || (prev.phase === 'gap' && prev.pending === 'lullaby') || prev.phase === 'outro') {
+      if (prev.phase === 'lullaby' || (prev.phase === 'gap' && prev.pending === 'lullaby')) {
         loadAndPlay('lullaby');
       } else {
         updateMediaMeta();
         updateUI();
       }
     } else {
-      if (prev.phase === 'lullaby' || prev.phase === 'outro' || (prev.phase === 'gap' && prev.pending === 'outro')) {
+      if (prev.phase === 'lullaby' || (prev.phase === 'gap' && prev.pending === 'lullaby')) {
         stopToIdle();
       }
       updateMediaMeta();
@@ -1420,15 +1421,14 @@
     audio.addEventListener('canplay', clearOutroLoadTimer);
     audio.addEventListener('playing', clearOutroLoadTimer);
     audio.addEventListener('ended', () => {
-      if (state.phase === 'story') { recordLast(); goToGap('lullaby'); }
+      if (state.phase === 'story') { recordLast(); goToGap('outro'); }
+      else if (state.phase === 'outro') { goToGap('lullaby'); }
       else if (state.phase === 'lullaby') {
         if (state.mode === 'repeat') {
           try { audio.currentTime = 0; audio.volume = LULLABY_VOL; audio.play(); } catch (e) {}
         } else {
-          goToGap('outro');
+          finish();
         }
-      } else if (state.phase === 'outro') {
-        finish();
       }
     });
     audio.addEventListener('error', () => {
