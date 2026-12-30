@@ -1,6 +1,6 @@
 {
   "app": "아기밤",
-  "version": "20261228-12",
+  "version": "20261230-14",
   "generatedAt": "2026-12-27",
   "voice": "ko-kr-storyteller-9",
   "stories": [
@@ -93,78 +93,83 @@
   "lullabies": [
     {
       "id": "lullaby-01-musicbox",
-      "title": "오르골 자장가",
+      "title": "빗소리 · 파도 자장가",
       "file": "lullaby-01-musicbox.mp3",
-      "seconds": 115.51,
-      "description": "잔잔하고 투명한 오르골(뮤직박스) 단독 연주곡, 가사 없음, 55 BPM"
+      "seconds": 127.12,
+      "description": "아주 약한 파도·빗소리 자연음에 은은한 앰비언트 패드를 얹은 느린 자장가, 가사 없음",
+      "rev": "20261230-14"
     },
     {
       "id": "lullaby-02-piano",
-      "title": "펠트 피아노 자장가",
+      "title": "밤바다 첼로 자장가",
       "file": "lullaby-02-piano.mp3",
-      "seconds": 119.93,
-      "description": "따뜻하고 먹먹한 펠트 피아노 연주곡, 가사 없음, 55 BPM"
+      "seconds": 134.33,
+      "description": "먼 파도 소리와 따뜻한 첼로 패드가 천천히 부풀어 오르는 밤바다 자장가, 가사 없음",
+      "rev": "20261230-14"
     },
     {
       "id": "lullaby-03-harp",
-      "title": "하프 자장가",
+      "title": "밤비 구름 자장가",
       "file": "lullaby-03-harp.mp3",
-      "seconds": 117.5,
-      "description": "부드럽고 몽글몽글한 하프와 따뜻한 패드 연주곡, 가사 없음, 58 BPM"
+      "seconds": 130.13,
+      "description": "조용한 밤비와 깊은 구름 패드가 포근하게 번지는 자장가, 가사 없음",
+      "rev": "20261230-14"
     },
     {
       "id": "lullaby-04-guitar",
-      "title": "기타 자장가",
+      "title": "밤바람 숲 자장가",
       "file": "lullaby-04-guitar.mp3",
-      "seconds": 117.79,
-      "description": "조용한 핑거스타일 나일론 어쿠스틱 기타 연주곡, 가사 없음, 60 BPM"
+      "seconds": 130.13,
+      "description": "부드러운 밤바람과 숲속 앰비언트가 잔잔하게 흐르는 자장가, 가사 없음",
+      "rev": "20261230-14"
     },
     {
       "id": "lullaby-05-rain-piano",
-      "title": "빗소리 피아노 자장가",
+      "title": "벽난로 현악 자장가",
       "file": "lullaby-05-rain-piano.mp3",
-      "seconds": 118.85,
-      "description": "아주 잔잔한 밤빗소리가 깔린 부드러운 피아노 연주곡, 가사 없음, 55 BPM"
+      "seconds": 132.23,
+      "description": "아주 약한 벽난로 타닥임과 따뜻한 저음 현악 패드가 어우러진 자장가, 가사 없음",
+      "rev": "20261230-14"
     },
     {
       "id": "lullaby-06-celesta",
-      "title": "첼레스타 자장가",
+      "title": "계곡 시냇물 자장가",
       "file": "lullaby-06-celesta.mp3",
-      "rev": "20261227-9",
-      "seconds": 117.11,
-      "description": "맑고 부드러운 첼레스타·글로켄슈필 단독 연주곡, 가사 없음, 55 BPM"
+      "rev": "20261230-14",
+      "seconds": 129.69,
+      "description": "먼 계곡 물소리와 포근한 아날로그 패드가 흐르는 자장가, 가사 없음"
     },
     {
       "id": "lullaby-07-cello",
-      "title": "첼로 자장가",
+      "title": "여름밤 별밤 자장가",
       "file": "lullaby-07-cello.mp3",
-      "rev": "20261227-9",
-      "seconds": 115.83,
-      "description": "따뜻하고 낮은 첼로 독주와 은은한 패드 연주곡, 가사 없음, 54 BPM"
+      "rev": "20261230-14",
+      "seconds": 124.26,
+      "description": "여름밤 먼 귀뚜라미 소리와 고요한 패드가 어우러진 자장가, 가사 없음"
     },
     {
       "id": "lullaby-08-flute",
-      "title": "플루트 자장가",
+      "title": "숲속 나뭇잎 자장가",
       "file": "lullaby-08-flute.mp3",
-      "rev": "20261227-9",
-      "seconds": 118.3,
-      "description": "부드러운 나무 플루트와 따뜻한 패드 연주곡, 가사 없음, 56 BPM"
+      "rev": "20261230-14",
+      "seconds": 127.4,
+      "description": "나뭇잎 스치는 소리와 깊은 드론 패드가 포근하게 깔린 자장가, 가사 없음"
     },
     {
       "id": "lullaby-09-wave-piano",
-      "title": "파도 피아노 자장가",
+      "title": "이슬비 현악 자장가",
       "file": "lullaby-09-wave-piano.mp3",
-      "rev": "20261227-9",
-      "seconds": 117.08,
-      "description": "잔잔한 밤파도 소리가 깔린 부드러운 피아노 연주곡, 가사 없음, 55 BPM"
+      "rev": "20261230-14",
+      "seconds": 132.91,
+      "description": "천둥 없이 잔잔한 이슬비와 따뜻한 현악 패드가 흐르는 자장가, 가사 없음"
     },
     {
       "id": "lullaby-10-windchime",
-      "title": "풍경 하프 자장가",
+      "title": "포근한 백색소음 자장가",
       "file": "lullaby-10-windchime.mp3",
-      "rev": "20261227-9",
-      "seconds": 116.62,
-      "description": "은은한 풍경(윈드차임)과 부드러운 하프 연주곡, 가사 없음, 56 BPM"
+      "rev": "20261230-14",
+      "seconds": 131.28,
+      "description": "아주 조용한 핑크 노이즈(백색소음)와 따뜻한 밤 패드가 어우러진 자장가, 가사 없음"
     }
   ],
   "outro": {
