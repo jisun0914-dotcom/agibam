@@ -5,8 +5,9 @@ GitHub Pages: https://jisun0914-dotcom.github.io/agibam/
 
 ## 구성
 - `index.html` · `styles.css` · `app.js` — 화면과 재생 로직
-- `audio/` — 동화 8편 · 자장가 5곡 · 끝 멘트(기본 + 이름 맞춤 `outro-yudam.mp3` · `outro-dami.mp3`) mp3
-- `images/` — 동화 8편 펠트 삽화 (800×800 WebP)
+- `audio/` — 동화 10편 · 자장가 10곡 · 끝 멘트(기본 + 이름 맞춤 `outro-yudam.mp3` · `outro-dami.mp3`) mp3
+- `images/` — 동화 10편 펠트 삽화 (800×800 WebP)
+- 무료 조합(`v20270101-15`~) — `story-05-train`(꿈나라로 가는 졸졸 기차) + `lullaby-05-rain-piano`(벽난로 현악 자장가) 1조합만 무료, 나머지 99조합은 3,900원 1회 결제(`agibam_full_unlock`)
 - `catalog.json` — 음원·삽화 목록(제목·파일명·길이·이미지)
 - `manifest.json` · `sw.js` — PWA
 - `icons/` — 192 / 512 / apple-touch-icon / favicon
@@ -19,7 +20,7 @@ GitHub Pages: https://jisun0914-dotcom.github.io/agibam/
 | `mode` | `once` / `repeat` | `once`: 동화 → 잘 자요 → 자장가 후 정지 · `repeat`: 동화 → 잘 자요 1회 후 자장가 계속 반복 |
 | `#paywall` | 해시 | 페이지가 열리면 3,900원 결제 안내 시트를 바로 띄운다 (Android 위젯의 잠긴 버튼 → 앱 직행). 잠금 해제 상태면 열지 않고, 해시는 주소에서 지운다 |
 
-예: `https://jisun0914-dotcom.github.io/agibam/?autoplay=1&mode=repeat&v=20261230-14`
+예: `https://jisun0914-dotcom.github.io/agibam/?autoplay=1&mode=repeat&v=20270101-15`
 
 ## Android 앱 브리지
 - `window.AgibamNative.setSleepTimer(minutes)` — 자동 종료 타이머(0 · 15 · 30 · 60분)를 네이티브 `SharedPreferences('sleep_timer_min')`에 전달한다. 위젯 백그라운드 재생은 이 값이 0보다 크면 해당 시간 뒤 2초 페이드아웃 후 정지한다. 타이머 초기화 때도 저장 값을 보낸다.

@@ -1,15 +1,15 @@
 (() => {
   'use strict';
 
-  const V = '20261230-14';
+  const V = '20270101-15';
   const AUDIO_V = '20261226-5'; // 마지막으로 음원이 바뀐 버전 — 음원마다 바뀐 경우에만 catalog의 rev로 따로 올린다
   const GAP_MS = 1500;       // 동화 → 잘 자요 → 자장가 사이 1.5초 쉼
   const LULLABY_VOL = 0.45;  // 자장가가 동화보다 약 7dB 크므로 낮춰 재생
   const FADE_MS = 1500;      // 자장가 페이드인
 
-  // 무료로 들을 수 있는 유일한 조합 (첫 번째 대표 조합)
-  const FREE_STORY_ID = 'story-01-cloud';
-  const FREE_LULLABY_ID = 'lullaby-01-musicbox';
+  // 무료로 들을 수 있는 유일한 조합 (졸졸 기차 동화 + 벽난로 현악 자장가 · v15 변경)
+  const FREE_STORY_ID = 'story-05-train';
+  const FREE_LULLABY_ID = 'lullaby-05-rain-piano';
 
   // 비공개 방문·결제 통계 (지선님 전용, 일반 UI에는 노출하지 않는다)
   const CNT_API = 'https://abacus.jasoncameron.dev';
