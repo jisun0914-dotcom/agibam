@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="styles.css?v=20270101-15">
+<link rel="stylesheet" href="styles.css?v=20270102-16">
 </head>
 <body>
 
@@ -85,7 +85,7 @@
       <h1>우리 아이 이름이 뭐예요?</h1>
       <p class="onboard-tagline">하루의 끝, 우리 아이에게 들려주는 작은 선물.</p>
       <form id="name-form" class="name-form" autocomplete="off" novalidate>
-        <input id="name-input" type="text" placeholder="예: 유담" maxlength="12" enterkeyhint="done" aria-label="아이 이름">
+        <input id="name-input" type="text" placeholder="예: 유담 또는 유안, 유담" maxlength="16" enterkeyhint="done" aria-label="아이 이름 (1~2명)">
         <button type="submit" class="btn-primary">시작하기</button>
       </form>
     </div>
@@ -207,7 +207,7 @@
   <div class="sheet sheet-name" role="dialog" aria-modal="true" aria-labelledby="name-sheet-title">
     <h2 id="name-sheet-title" class="sheet-title">아이 이름</h2>
     <form id="name-edit-form" class="name-form sheet-form" autocomplete="off" novalidate>
-      <input id="name-edit-input" type="text" placeholder="예: 유담" maxlength="12" enterkeyhint="done" aria-label="아이 이름">
+      <input id="name-edit-input" type="text" placeholder="예: 유담 또는 유안, 유담" maxlength="16" enterkeyhint="done" aria-label="아이 이름 (1~2명)">
       <button type="submit" class="btn-primary">저장</button>
     </form>
   </div>
@@ -282,6 +282,6 @@
 
 <audio id="player" preload="auto" playsinline></audio>
 
-<script src="app.js?v=20270101-15"></script>
+<script src="app.js?v=20270102-16"></script>
 </body>
 </html>

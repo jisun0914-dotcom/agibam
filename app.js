@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const V = '20270101-15';
+  const V = '20270102-16';
   const AUDIO_V = '20261226-5'; // 마지막으로 음원이 바뀐 버전 — 음원마다 바뀐 경우에만 catalog의 rev로 따로 올린다
   const GAP_MS = 1500;       // 동화 → 잘 자요 → 자장가 사이 1.5초 쉼
   const LULLABY_VOL = 0.45;  // 자장가가 동화보다 약 7dB 크므로 낮춰 재생
@@ -24,6 +24,69 @@
   // 비밀번호는 평문 대신 해시로만 둔다 ("agibam-stats:" + 4자리 코드)
   const PASS_SHA256 = 'e398416c6a8a5d42ffc90006be5ae7417d40a1be030938eec83cf2babd785016';
   const PASS_FNV = 0xbf730259;
+
+  /* ---------------- 안전 영역 (상태 표시줄 · 내비게이션 바 · 키보드) ----------------
+   * CSS 의 --safe-top/--safe-bottom 기본값은 env(safe-area-inset-*) 이다. iOS(Safari·홈화면 PWA)에서는 그 값이
+   * 제대로 오지만 Android WebView 는 늘 0px 이라, 안드로이드 앱에서는 네이티브가 알려 주는 값을 써야 한다.
+   *  · v1.1.2+ 앱 : 네이티브가 실제 인셋을 AgibamNative.getInsets() 와 window.__agibamApplyInsets() 로 넣어 준다.
+   *  · v1.1.0 · v1.1.1 앱(targetSdk 36 edge-to-edge) : WebView.setPadding 이 그리는 내용에는 적용되지 않아
+   *    화면이 상태 표시줄 밑에서 시작하고, 뷰포트 높이가 실제 화면보다 상태 표시줄 높이만큼 길어진다.
+   *    → UA 의 AgibamApp/1.1.x 를 보고 그 높이를 추정해 --safe-top · --apk-bottom-cut 으로 보정한다.
+   *  · v1.1.0 이전 앱(targetSdk 34)은 시스템이 여백을 잡아 주므로 아무것도 하지 않는다.
+   *  · 일반 모바일 브라우저는 env() 값을 그대로 쓴다.
+   */
+  const rootEl = document.documentElement;
+
+  function setCssVar(name, px) {
+    const n = Number(px);
+    rootEl.style.setProperty(name, (isFinite(n) && n > 0 ? Math.round(n * 100) / 100 : 0) + 'px');
+  }
+
+  function applyNativeInsets(l, t, r, b, kb) {
+    rootEl.classList.add('native-insets');
+    setCssVar('--safe-top', t);
+    setCssVar('--safe-bottom', b);
+    setCssVar('--safe-left', l);
+    setCssVar('--safe-right', r);
+    setCssVar('--kb', kb);
+  }
+  window.__agibamApplyInsets = applyNativeInsets;
+
+  function envPx(prop) {
+    try {
+      const d = document.createElement('div');
+      d.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;padding-top:' + prop + ';';
+      (document.body || rootEl).appendChild(d);
+      const v = parseFloat(getComputedStyle(d).paddingTop) || 0;
+      d.remove();
+      return v;
+    } catch (e) { return 0; }
+  }
+
+  function applyViewportFix() {
+    const ua = navigator.userAgent || '';
+    const m = /AgibamApp\/(\d+)\.(\d+)(?:\.(\d+))?/.exec(ua);
+    if (!m) return;
+    const N = window.AgibamNative;
+    if (N && typeof N.getInsets === 'function') {
+      try {
+        const p = String(N.getInsets() || '').split(',').map((x) => Number(x));
+        if (p.length >= 4) applyNativeInsets(p[0], p[1], p[2], p[3], p[4] || 0);
+      } catch (e) {}
+      return;
+    }
+    const ver = Number(m[1]) * 10000 + Number(m[2]) * 100 + Number(m[3] || 0);
+    if (ver < 10100 || ver >= 10200) return;
+    const envTop = envPx('env(safe-area-inset-top, 0px)');
+    if (envTop >= 12) { setCssVar('--safe-top', envTop); return; }
+    // 구 APK 의 뷰포트 높이(100dvh) = 실제 화면 높이 + WebView 에 준 padding-top.
+    let cut = Math.round((window.innerHeight || 0) - ((window.screen && window.screen.height) || 0));
+    if (!(cut >= 24 && cut <= 72)) cut = 48;
+    setCssVar('--safe-top', cut);
+    setCssVar('--apk-bottom-cut', cut);
+    rootEl.classList.add('legacy-apk');
+  }
+  applyViewportFix();
 
   const KEY = {
     name: 'agibam.name',
@@ -177,8 +240,40 @@
     return name;
   }
 
+  // 이름 1~2명 파싱 — 쉼표(,) · 가운뎃점(·) · 슬래시(/) · 공백으로 구분한다 (예: "유안, 유담" → ["유안", "유담"]).
+  // Edge Function(agibam-outro) · Android PlaybackService 와 같은 규칙 — 최대 2명, 이름마다 한글/영문/숫자만 10자.
+  const NAME_SPLIT = /[,\uFF0C\u00B7\u30FB\u2027\u318D\u2022\u22C5\/\s]+/;
+  function parseNames(raw) {
+    const s = String(raw == null ? '' : raw).normalize('NFC').replace(/<[^>]*>/g, ' ').trim();
+    if (!s) return [];
+    const out = [];
+    s.split(NAME_SPLIT).forEach((tok) => {
+      const n = Array.from(tok.replace(/[^\uAC00-\uD7A3\u3131-\u318E\u1100-\u11FFA-Za-z0-9]/g, '')).slice(0, 10).join('');
+      if (n && out.indexOf(n) < 0 && out.length < 2) out.push(n);
+    });
+    return out;
+  }
+
+  // 끝 멘트 호칭 — 받침 있으면 "아", 없으면 "야" (영문: 모음으로 끝나면 "야")
+  function vocativeOf(name) {
+    const chars = Array.from(String(name || ''));
+    const last = chars[chars.length - 1];
+    if (!last) return '';
+    const code = last.codePointAt(0) || 0;
+    if (code >= 0xAC00 && code <= 0xD7A3) return name + (((code - 0xAC00) % 28 !== 0) ? '아' : '야');
+    if (/[A-Za-z]/.test(last)) return name + (/[aeiouAEIOU]/.test(last) ? '야' : '아');
+    return name + '야';
+  }
+
+  function vocativesFor(name) {
+    return parseNames(name).map(vocativeOf).join(', ');
+  }
+
   function displayName() {
-    return state.name ? withI(state.name) + '의 아기밤' : '아기밤';
+    const names = parseNames(state.name);
+    if (!names.length) return '아기밤';
+    if (names.length === 1) return withI(names[0]) + '의 아기밤';
+    return names.join('·') + '의 아기밤';
   }
 
   function itemFor(phase) {
@@ -191,14 +286,15 @@
     return String(s || '').replace(/\s+/g, '').trim();
   }
 
-  // 이름 맞춤 끝 멘트 — 유담·다미는 미리 녹음한 MP3, 그 외 이름은 실시간 끝 멘트, 이름이 없으면 기본 멘트
+  // 이름 맞춤 끝 멘트 — 유담·다미는 미리 녹음한 MP3(1명일 때만), 그 외 1~2명은 실시간 끝 멘트, 이름이 없으면 기본 멘트
   function personalOutroFor(name) {
     const list = (catalog && catalog.outroPersonal) || [];
-    const key = normalizeName(name);
-    if (key) {
+    const names = parseNames(name);
+    if (names.length === 1) {
+      const key = normalizeName(names[0]);
       const hit = list.find((o) => {
-        const names = Array.isArray(o.names) ? o.names : [o.name];
-        return names.some((n) => normalizeName(n) === key);
+        const ns = Array.isArray(o.names) ? o.names : [o.name];
+        return ns.some((n) => normalizeName(n) === key);
       });
       if (hit) return hit;
     }
@@ -214,7 +310,8 @@
     if (hit) return hit;
     const n = String(name || '').trim();
     if (n && state.liveOutroFail !== normalizeName(n)) {
-      return { id: 'outro-live', title: '끝 멘트', file: '', live: true, name: n, seconds: 6, description: n + '아, 이제 꿈나라로 떠날 시간이에요. 잘 자요~' };
+      const voc = vocativesFor(n);
+      return { id: 'outro-live', title: '끝 멘트', file: '', live: true, name: n, seconds: 6, description: (voc ? voc + ', ' : '') + '이제 꿈나라로 떠날 시간이에요. 잘 자요~' };
     }
     return catalog.outro;
   }
@@ -718,7 +815,10 @@
     const lul = catalog.lullabies[state.lullaby];
     const p = state.phase;
 
-    el.appTitle.textContent = displayName();
+    const dn = displayName();
+    el.appTitle.textContent = dn;
+    // 두 아이 이름("유안·유담의 아기밤")처럼 긴 제목은 타이머 버튼과 겹치지 않게 살짝 작게
+    el.nameBtn.classList.toggle('long', dn.length >= 9);
 
     el.storyTitle.textContent = story.title;
     el.lullabyTitle.textContent = lul.title;
@@ -916,8 +1016,9 @@
   function closeNameSheet() { el.nameSheet.hidden = true; }
 
   function saveName(raw) {
-    const name = String(raw || '').trim().replace(/\s+/g, ' ').slice(0, 12);
-    if (!name) return false;
+    const names = parseNames(raw);
+    if (!names.length) return false;
+    const name = names.join(', ');
     if (state.name !== name) state.liveOutroFail = null;
     state.name = name;
     store.set(KEY.name, name);
@@ -1477,7 +1578,7 @@
       return;
     }
 
-    state.name = String(store.get(KEY.name, '') || '');
+    state.name = parseNames(store.get(KEY.name, '')).join(', ');
     state.mode = store.get(KEY.mode, 'once') === 'repeat' ? 'repeat' : 'once';
     state.unlocked = ownerUnlockOn() || lsGet(UNLOCK_KEY) === '1';
 
